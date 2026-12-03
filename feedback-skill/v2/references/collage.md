@@ -25,6 +25,7 @@ Todo fragmento se justifica con una frase del documento. Las formas coral/cian y
 como sustituto de objetos, repetir un objeto para llenar.
 
 ## 2. Composición
+- Fondo transparente obligatorio por defecto: eliminar la placa blanca exterior del collage, conservando los blancos internos de las fotografías y los detalles del recorte. No usar un rectángulo opaco como contenedor. Exportar PNG/WebP con alfa real o SVG con recortes; en PPT y web, montar flecha, fotografías y formas como capas separadas. Comprobar el resultado sobre fondo oscuro y de color para descubrir halos o cajas blancas.
 - 3–5 fragmentos: 2–3 fotográficos + 1–2 recursos geométricos: una flecha o plano diagonal SVG aprobado con degradado y, si aporta, una forma plana coral/cian.
 - Un fragmento dominante y uno o dos de apoyo, en escalas claramente distintas, superpuestos con intención.
 - Fotografía B/N, recortes exactos; sin bordes rasgados, blur ni transparencias fantasma. Los degradados solo pertenecen a los SVG de marca aprobados.
@@ -49,4 +50,4 @@ y autor para el crédito. Pasarlas a B/N es tarea del diseño.
   nunca registro: si se usa, rotular "Imagen ilustrativa" junto a la fuente.
 - Sin fotos con permiso ni generador: siluetas vectoriales simples de los objetos temáticos, semitono solo dentro
   del objeto o la pantalla; avisar que no es fotografía.
-- Transparencia real cuando se pida PNG transparente (nunca tablero dibujado).
+- Transparencia real por defecto en collages (nunca tablero dibujado ni blanco simulado).
