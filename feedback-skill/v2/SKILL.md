@@ -24,7 +24,7 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
   Si no están: Libre Baskerville/Georgia y Liberation Sans/Arial, avisando la sustitución. Nunca redistribuir fuentes.
 - **Prohibido:** degradados genéricos (salvo los tres SVG de marca aprobados), sombras, brillos, 3D, glassmorphism, bordes redondeados en bloques, iconos decorativos,
   texto sobre foto o semitono.
-- **Flechas y planos diagonales de marca:** usar los SVG aprobados en `assets/design-system/feedback/`: `elemento_feedback.svg`, `flechas-colores-feedback.svg` y `flecha-feedback.svg`. Son una excepción específica a la restricción de degradados. Reservarlos para portadas, separadores, cierres y detalles de interfaz; un recurso dominante por composición, sin deformar ni cubrir contenido. No usar sus degradados en gráficos de datos, texto o fondos de lectura.
+- **Flechas y planos diagonales de marca:** usar los SVG aprobados en `assets/design-system/feedback/`: `elemento_feedback.svg`, `flechas-colores-feedback.svg` y `flecha-feedback.svg`. Son una excepción específica a la restricción de degradados. Integrarlos en portadas, collages editoriales, distintas láminas interiores, separadores, cierres y detalles de interfaz; un recurso dominante por composición, sin deformar ni cubrir contenido. No usar sus degradados en gráficos de datos, texto o fondos de lectura.
 - Logo: usar `assets/logo-feedback-original.svg` sin alterarlo. No inventar logos ajenos; escribirlos como texto y avisar.
 
 ## 3. Diagramación y legibilidad → [identidad-y-diagramacion.md](references/identidad-y-diagramacion.md)
@@ -43,7 +43,7 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
 ## 5. Collage → [collage.md](references/collage.md)
 - **Siempre pertinente:** sale de 2–3 ejes del documento, un objeto o escena concreta por eje. Cada fragmento se
   justifica con una frase del documento. Prueba: viendo solo el collage se adivina el tema.
-- Fotografía B/N recortada con precisión + 1–2 formas coral/cian. Manos, espaldas, distancia; sin primeros planos
+- Fotografía B/N recortada con precisión + 1–2 recursos de marca: incorporar por defecto una de las tres flechas SVG con su degradado original como parte de la composición, detrás, delante o entre recortes; puede acompañarse de una forma plana. La flecha aporta dirección y ritmo sin competir con el tema. Manos, espaldas, distancia; sin primeros planos
   de rostros salvo petición o material del usuario. Nunca presentar imágenes generadas como documentales.
 - Sin fotos con permiso: siluetas vectoriales simples de los objetos temáticos, avisando que no es fotografía.
 
@@ -52,6 +52,8 @@ Infografía vertical, 9:16, 4:5, 16:9, PPTX editable (objetos nativos, nunca im�
 PNG con transparencia real. Exporta PNG al doble de resolución.
 
 **Portada obligatoria de toda presentación PPT/PPTX Feedback:** fondo negro pleno `#000000`, logo oficial en negativo (blanco con acentos coral y cian) arriba a la izquierda, y exactamente uno de los tres SVG de flechas/planos de marca a la derecha. Título en blanco, Baskerville MT Std Regular, alineado a la izquierda; fecha o subtítulo en blanco con Akzidenz-Grotesk Pro solo cuando estén en el original. Sin fotos ni adornos adicionales. Márgenes amplios, sin solapar el texto y sin deformar los recursos. Mantener interiores blancos por defecto. Logo negativo: insertar directamente el archivo vectorial `assets/design-system/feedback/logo-feedback-negativo.svg`, derivado del SVG original con trazados idénticos y letras blancas; nunca reconstruir el logo con texto, formas aproximadas, IA ni capturas. Ver la guía de formatos.
+
+**Interiores PPT:** incorporar flechas con degradado en distintas láminas seleccionadas, no solo portadas: como recorte lateral, marco de fotografía, capa de collage o detalle de transición. Variar escala, ubicación y recurso según contenido; preferir fondo blanco. Mantener láminas densas de tablas y datos sin flecha si reduce legibilidad. No usar como marca de agua detrás de textos ni como elemento repetido en todas las láminas. Insertar SVG independiente; conservar todos los datos y textos.
 
 ## 7. Interfaces web → [interfaces.md](references/interfaces.md)
 Sitios, landings, dashboards y componentes: **Feedback manda en identidad**; `vendor/ui-ux-pro-max/` (incluida, MIT)
