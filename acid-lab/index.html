@@ -54,7 +54,33 @@ function bass(t,i){const degree=pattern.bass[i];if(degree===null){lastBassFreq=0
 function highlight(i){document.querySelectorAll('.step.current').forEach(x=>x.classList.remove('current'));[...document.querySelectorAll('#grid .step,#bassGrid .step')].forEach((x,j)=>{const ix=j%16;if(ix===i)x.classList.add('current');else x.classList.remove('current')})}
 function tick(){if(!playing)return;const swing=Number($('#swing').value),interval=60/bpm/4;const t=audio.currentTime+.012;const offset=(step%2?swing*interval:0);const when=t+offset;tracks.forEach(tr=>{if(pattern[tr.id][step]){if(tr.id==='kick')kick(when);if(tr.id==='lowkick')lowKick(when);if(tr.id==='808')sub808(when);if(tr.id==='roll')rollingBass(when,step);if(tr.id==='snare')snare(when);if(tr.id==='hat')hat(when);if(tr.id==='open')hat(when,true);if(tr.id==='bell')bell(when);if(tr.id==='pad')pad(when,step)}});bass(when,step);highlight(step);step=(step+1)%16;}
 function start(){audioInit();if(playing)return;playing=true;step=0;$('#play').innerHTML='<span class="play-icon">Ⅱ</span>PAUSAR';$('#led').classList.add('on');$('#status').textContent='SECUENCIADOR ACTIVO';const int=(60/bpm/4)*1000;tick();timer=setInterval(tick,int)}function stop(){playing=false;clearInterval(timer);timer=null;$('#play').innerHTML='<span class="play-icon">▶</span>REPRODUCIR';$('#led').classList.remove('on');$('#status').textContent='SECUENCIADOR LISTO';document.querySelectorAll('.step.current').forEach(x=>x.classList.remove('current'))}
-function mutate(){const d=Number($('#density').value)/100;pattern.kick=Array.from({length:16},(_,i)=>i%4===0||Math.random()<d*.16);pattern.lowkick=Array.from({length:16},(_,i)=>i%4!==0&&Math.random()<d*.24);pattern[808]=Array.from({length:16},(_,i)=>i%8===0||Math.random()<d*.12);pattern.roll=Array.from({length:16},(_,i)=>Math.random()<d*.84);pattern.snare=Array.from({length:16},(_,i)=>i%8===4||Math.random()<d*.09);pattern.hat=Array.from({length:16},()=>Math.random()<d*.78);pattern.open=Array.from({length:16},(_,i)=>i%8===6&&Math.random()<d);pattern.bell=Array.from({length:16},(_,i)=>i%4!==0&&Math.random()<d*.23);pattern.pad=Array.from({length:16},(_,i)=>i%8===0&&Math.random()<d*.7);pattern.bass=Array.from({length:16},(_,i)=>Math.random()<d*.76?[0,0,3,5,7,10][Math.floor(Math.random()*6)]:null);pattern.accent=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&(i%4===0||Math.random()<.25));pattern.slide=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&Math.random()<.22);makeGrid();toast('PATRÓN MUTADO')}
+function mutate(){
+  const d=Number($('#density').value)/100;
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const degreePool=[0,0,3,3,5,7,7,10];
+  const offbeats=[2,6,10,14];
+  pattern.kick=Array.from({length:16},(_,i)=>i%4===0);
+  offbeats.forEach(i=>{if(Math.random()<.16+d*.16)pattern.kick[i]=true});
+  pattern.lowkick=Array(16).fill(false);
+  offbeats.forEach(i=>{if(!pattern.kick[i]&&Math.random()<.34*d)pattern.lowkick[i]=true});
+  pattern[808]=Array(16).fill(false);
+  offbeats.forEach(i=>{if(!pattern.kick[i]&&!pattern.lowkick[i]&&Math.random()<.22*d)pattern[808][i]=true});
+  pattern.snare=Array.from({length:16},(_,i)=>i===4||i===12||([2,6,10,14].includes(i)&&Math.random()<.06+d*.07));
+  pattern.hat=Array.from({length:16},(_,i)=>i%2===0&&Math.random()>.08);
+  pattern.open=Array.from({length:16},(_,i)=>offbeats.includes(i)&&Math.random()<.28+d*.18);
+  pattern.open.forEach((on,i)=>{if(on)pattern.hat[i]=false});
+  pattern.bell=Array.from({length:16},(_,i)=>i%2===1&&Math.random()<.08+d*.11);
+  pattern.roll=Array.from({length:16},(_,i)=>i%4!==0&&Math.random()<.65+d*.2);
+  pattern.bass=Array(16).fill(null);
+  pattern.bass[0]=0;
+  pattern.bass[8]=Math.random()<.72?0:7;
+  [2,4,6,10,12,14].forEach(i=>{if(Math.random()<.46+d*.22)pattern.bass[i]=pick(degreePool)});
+  [3,7,11,15].forEach(i=>{if(Math.random()<.08+d*.2)pattern.bass[i]=pick(degreePool)});
+  pattern.accent=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&([0,4,8,12].includes(i)?Math.random()<.82:Math.random()<.16));
+  pattern.slide=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&pattern.bass[(i+1)%16]!==null&&Math.random()<.26);
+  pattern.pad=Array.from({length:16},(_,i)=>[0,8].includes(i)&&Math.random()<.58);
+  makeGrid();toast('PATRÓN TECHNO MUTADO')
+}
 function toast(txt){const t=$('#toast');t.textContent=txt;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1100)}
 function clearPattern(){Object.keys(pattern).forEach(k=>pattern[k]=k==='bass'?Array(16).fill(null):Array(16).fill(false));makeGrid();toast('PATRÓN BORRADO')}
 $('#play').onclick=()=>playing?stop():start();$('#stop').onclick=stop;$('#random').onclick=mutate;$('#newPattern').onclick=mutate;$('#clear').onclick=clearPattern;$('#fill').onclick=()=>{[2,6,10,14].forEach(i=>{pattern.snare[i]=true;pattern.bell[i]=Math.random()<.7});makeGrid();toast('FILL AÑADIDO')};$('#bpmDown').onclick=()=>setBpm(bpm-1);$('#bpmUp').onclick=()=>setBpm(bpm+1);function setBpm(v){bpm=Math.max(80,Math.min(160,v));$('#bpmRead').textContent=bpm;syncMasterFX();if(playing){clearInterval(timer);timer=setInterval(tick,(60/bpm/4)*1000)}}
