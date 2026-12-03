@@ -21,7 +21,7 @@ Tres SVG vectoriales editables con fondo transparente, aprobados como excepción
 - [Flechas superpuestas](../assets/design-system/feedback/flechas-colores-feedback.svg): composiciones laterales y transiciones.
 - [Flecha cromática](../assets/design-system/feedback/flecha-feedback.svg): separadores, cierres y detalles visuales.
 
-Conservar proporciones y degradados originales. Usar una pieza dominante por composición; reservar espacio para el texto y no cubrir datos ni logos. Admitidos en fondo blanco o negro con contraste suficiente. Los degradados no se extienden a barras, áreas, sectores, tipografía ni fondos de lectura.
+Integrar estas piezas en collages editoriales y distintas láminas interiores PPT: como capas intercaladas con fotografías B/N, recortes laterales, marcos visuales o transiciones. Alternar escalas y ubicaciones, sin repetir una flecha en cada lámina. Conservar proporciones y degradados originales. Usar una pieza dominante por composición; reservar espacio para el texto y no cubrir datos ni logos. Admitidos en fondo blanco o negro con contraste suficiente. Los degradados no se extienden a barras, áreas, sectores, tipografía ni fondos de lectura.
 
 ## Retícula
 - Márgenes ≥ 6–7 % del ancho (≈ 72–80 px en 1080–1240 px). 12 columnas; módulos de 3, 4, 5, 6, 7 u 8.
