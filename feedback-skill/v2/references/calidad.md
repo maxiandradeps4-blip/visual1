@@ -6,7 +6,8 @@
 - [ ] Retícula, escala de espacios y máximo 3 tamaños de cifra / 3 de texto.
 - [ ] `scripts/check_layout.py` sin errores: mínimos, contraste, superposiciones, desbordes, fuera de lienzo.
 - [ ] Sin letras en cian; coral solo ≥ 24 px; ninguna barra/sector/área negra.
-- [ ] Collage con brief temático, pasa la prueba de adivinanza y no toca el texto.
+- [ ] Collage con brief temático, pasa la prueba de adivinanza y no toca el texto; flecha SVG integrada como capa compositiva, sin ocultar el tema.
+- [ ] Presentación con flechas en distintas láminas interiores cuando el contenido lo permite: posiciones y escalas variadas, sin interferir con cifras, tablas, texto ni logos.
 - [ ] Sin degradados genéricos (excepción: tres SVG de marca), sombras, iconos decorativos ni texto sobre imagen.
 - [ ] Toda portada PPT: fondo negro pleno, logo Feedback negativo arriba a la izquierda, exactamente una flecha aprobada a la derecha, título blanco legible y sin solapes.
 - [ ] Imágenes con derechos claros; las generadas, rotuladas como ilustrativas.
