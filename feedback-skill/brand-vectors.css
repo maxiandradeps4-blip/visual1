@@ -25,3 +25,10 @@
 .download-section::after{content:"";position:absolute;z-index:-1;right:-18px;bottom:-8px;width:100px;height:122px;background:url("./v2/assets/design-system/feedback/flecha-feedback.svg") center/contain no-repeat;pointer-events:none}
 @media(max-width:1050px){.brand-vector-grid{gap:16px}.brand-vector-application{gap:30px}.brand-vector-meta{flex-wrap:wrap}.brand-vectors{padding-block:88px}}
 @media(max-width:720px){.brand-vectors{padding-block:72px}.brand-vector-grid,.brand-vector-application{grid-template-columns:1fr}.brand-vector-grid{gap:32px}.brand-vector-application{margin-top:48px;gap:24px}.brand-vector-meta{flex-wrap:nowrap}.brand-vector-preview{aspect-ratio:1.5}.brand-vector-cover p{font-size:clamp(26px,7vw,52px)}.download-section::after{width:60px;height:76px}.hero-grid .poster.hero-art.photo-frame::after{width:20%;height:38%}}
+
+/* Portada PPT obligatoria: referencia institucional */
+.brand-vector-cover{background-color:#000;container-type:inline-size;gap:0}
+.brand-vector-cover-logo{display:block;width:22%;height:auto;flex:none;align-self:flex-start}
+.brand-vector-cover p{font-size:clamp(16px,5.2cqw,64px);line-height:1.12;max-width:59%;letter-spacing:-.025em;z-index:1}
+.brand-vector-cover small{font-size:clamp(8px,1.6cqw,18px);letter-spacing:0;font-weight:400}
+.brand-vector-rules a{display:inline-block;margin-top:8px;white-space:normal}
