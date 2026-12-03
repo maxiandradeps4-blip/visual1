@@ -7,7 +7,8 @@
 - [ ] `scripts/check_layout.py` sin errores: mínimos, contraste, superposiciones, desbordes, fuera de lienzo.
 - [ ] Sin letras en cian; coral solo ≥ 24 px; ninguna barra/sector/área negra.
 - [ ] Collage con brief temático, pasa la prueba de adivinanza y no toca el texto.
-- [ ] Sin degradados, sombras, iconos decorativos ni texto sobre imagen.
+- [ ] Sin degradados genéricos (excepción: tres SVG de marca), sombras, iconos decorativos ni texto sobre imagen.
+- [ ] Toda portada PPT: fondo negro pleno, logo Feedback negativo arriba a la izquierda, exactamente una flecha aprobada a la derecha, título blanco legible y sin solapes.
 - [ ] Imágenes con derechos claros; las generadas, rotuladas como ilustrativas.
 - [ ] Formato, medida y resolución pedidos; contenido dentro del lienzo.
 - [ ] PPTX "editable" = objetos nativos.
@@ -23,7 +24,7 @@ Requiere Playwright con Chromium. Devuelve código 1 si encuentra problemas.
 1. **Fidelidad:** «Rediseña sin cambiar texto ni valores» → mismas cifras y fuente; nada inventado.
 2. **Tabla 12 × 12:** 144 valores, encabezados intactos, legible.
 3. **Collage pertinente:** documento sobre juventud, política, redes e IA → urna/papeleta, celular, manos; sin paisajes.
-4. **Portadilla:** título exacto + flecha geométrica, sin bajadas añadidas.
+4. **Portada PPT:** fondo negro + logo Feedback negativo + título exacto blanco + una flecha de marca, sin bajadas añadidas. Portadillas interiores: título exacto y aire.
 5. **PPTX editable:** objetos nativos.
 6. **Legibilidad:** script sin errores; barras neutras grises y destacada cian; ninguna cifra en cian.
 7. **Landing con ui-ux-pro-max:** estructura y accesibilidad de ui-ux-pro-max; identidad 100 % Feedback.
