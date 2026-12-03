@@ -16,7 +16,7 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
 - La instrucción explícita más reciente del usuario prevalece sobre una pauta visual.
 
 ## 2. Identidad
-- **Clean, editorial, sobria, dinámica.** Fondo blanco, mucho aire, asimetría equilibrada.
+- **Clean, editorial, sobria, dinámica.** Fondo blanco en interiores, mucho aire, asimetría equilibrada. Excepción obligatoria: portada PPT con fondo negro.
 - **Color:** negro `#111111` y blanco como base; coral `#F04D51` (foco, alerta, flecha); cian `#0BB0D2`
   (dato destacado, formas). Grises: `#6C7277` texto secundario, `#C9CDCF` formas neutras, `#E4E6E6` filetes.
 - **Color en letras:** el cian **nunca** es color de texto (2,6:1). El coral solo en cifras o titulares ≥ 24 px (3,6:1).
@@ -50,6 +50,8 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
 ## 6. Formatos → [formatos.md](references/formatos.md)
 Infografía vertical, 9:16, 4:5, 16:9, PPTX editable (objetos nativos, nunca imágenes planas llamadas editables),
 PNG con transparencia real. Exporta PNG al doble de resolución.
+
+**Portada obligatoria de toda presentación PPT/PPTX Feedback:** fondo negro pleno `#000000`, logo oficial en negativo (blanco con acentos coral y cian) arriba a la izquierda, y exactamente uno de los tres SVG de flechas/planos de marca a la derecha. Título en blanco, Baskerville MT Std Regular, alineado a la izquierda; fecha o subtítulo en blanco con Akzidenz-Grotesk Pro solo cuando estén en el original. Sin fotos ni adornos adicionales. Márgenes amplios, sin solapar el texto y sin deformar los recursos. Mantener interiores blancos por defecto. Logo negativo: `assets/design-system/feedback/logo-feedback-negativo.svg`. Ver la guía de formatos.
 
 ## 7. Interfaces web → [interfaces.md](references/interfaces.md)
 Sitios, landings, dashboards y componentes: **Feedback manda en identidad**; `vendor/ui-ux-pro-max/` (incluida, MIT)
