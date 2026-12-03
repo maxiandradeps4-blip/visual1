@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="962" viewBox="0 0 850 962">
+  <title>Flecha Feedback</title>
+  <defs>
+    <linearGradient id="degradado" gradientUnits="userSpaceOnUse" x1="415" y1="240" x2="345" y2="720">
+      <stop offset="0" stop-color="#00A6CE"/>
+      <stop offset=".19" stop-color="#4A99C8"/>
+      <stop offset=".38" stop-color="#7788BE"/>
+      <stop offset=".58" stop-color="#A568AA"/>
+      <stop offset=".79" stop-color="#CE6579"/>
+      <stop offset="1" stop-color="#F25E4C"/>
+    </linearGradient>
+  </defs>
+  <path id="flecha" d="M 290,28 L 751,489 L 306,934 L 144,772 L 430,486 L 132,186 Z" fill="url(#degradado)"/>
+</svg>
