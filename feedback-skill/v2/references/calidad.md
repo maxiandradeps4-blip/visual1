@@ -6,6 +6,7 @@
 - [ ] Retícula, escala de espacios y máximo 3 tamaños de cifra / 3 de texto.
 - [ ] `scripts/check_layout.py` sin errores: mínimos, contraste, superposiciones, desbordes, fuera de lienzo.
 - [ ] Sin letras en cian; coral solo ≥ 24 px; ninguna barra/sector/área negra.
+- [ ] Collage abierto, sin placa blanca: probar sobre un fondo de color; espacios negativos transparentes, flechas y capas inferiores sin cortes accidentales.
 - [ ] Collage con brief temático, pasa la prueba de adivinanza y no toca el texto; flecha SVG integrada como capa compositiva, sin ocultar el tema.
 - [ ] Presentación con flechas en distintas láminas interiores cuando el contenido lo permite: posiciones y escalas variadas, sin interferir con cifras, tablas, texto ni logos.
 - [ ] Sin degradados genéricos (excepción: tres SVG de marca), sombras, iconos decorativos ni texto sobre imagen.
