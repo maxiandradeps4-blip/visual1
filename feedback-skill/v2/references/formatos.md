@@ -25,6 +25,12 @@
 - En PPTX: fondo, título y fecha nativos/editables; logo y flecha como SVG independientes. Insertar el archivo SVG oficial de Feedback directamente; no redibujarlo, sustituirlo por texto ni rasterizarlo. Láminas interiores blancas por defecto.
 
 ### Láminas interiores
+- Integrar los SVG de flechas con degradado en varias láminas interiores seleccionadas, además de la portada. No repetir una misma posición o tamaño como plantilla rígida.
+- **Editorial / contextual:** flecha recortada en el borde de una foto B/N o integrada en el collage; reservar un módulo despejado para texto.
+- **Concepto / estrategia:** flecha mediana como plano lateral, que dirige la lectura sin implicar relaciones de datos inexistentes.
+- **Separador / transición:** flecha protagonista, con título exacto y amplio aire; fondo blanco por defecto.
+- **Tablas y gráficos:** solo un detalle marginal fuera del área de datos si existe espacio; omitirlo cuando compita con la información. No aplicar degradados a series ni ejes.
+- No superponer flechas a textos, cifras o logos; conservar escala proporcional y degradado original. Insertarlas como SVG independientes y editables como objetos de PowerPoint.
 - Tablas: todas las celdas; encabezados claros; líneas finas. Diagramas: solo conexiones reales.
 - **PPTX editable** = texto, formas, tablas y gráficos nativos. Láminas-imagen solo si se piden, sin llamarlas editables.
 
