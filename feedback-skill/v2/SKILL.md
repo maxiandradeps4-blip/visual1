@@ -22,9 +22,9 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
 - **Color en letras:** el cian **nunca** es color de texto (2,6:1). El coral solo en cifras o titulares ≥ 24 px (3,6:1).
 - **Tipografía:** Baskerville MT Std Regular para títulos, en caja mixta; Akzidenz-Grotesk Pro para texto y cifras.
   Si no están: Libre Baskerville/Georgia y Liberation Sans/Arial, avisando la sustitución. Nunca redistribuir fuentes.
-- **Prohibido:** degradados, sombras, brillos, 3D, glassmorphism, bordes redondeados en bloques, iconos decorativos,
+- **Prohibido:** degradados genéricos (salvo los tres SVG de marca aprobados), sombras, brillos, 3D, glassmorphism, bordes redondeados en bloques, iconos decorativos,
   texto sobre foto o semitono.
-- **Flecha geométrica maciza:** recurso de portadas y cierres, no repetirla sin propósito.
+- **Flechas y planos diagonales de marca:** usar los SVG aprobados en `assets/design-system/feedback/`: `elemento_feedback.svg`, `flechas-colores-feedback.svg` y `flecha-feedback.svg`. Son una excepción específica a la restricción de degradados. Reservarlos para portadas, separadores, cierres y detalles de interfaz; un recurso dominante por composición, sin deformar ni cubrir contenido. No usar sus degradados en gráficos de datos, texto o fondos de lectura.
 - Logo: usar `assets/logo-feedback-original.svg` sin alterarlo. No inventar logos ajenos; escribirlos como texto y avisar.
 
 ## 3. Diagramación y legibilidad → [identidad-y-diagramacion.md](references/identidad-y-diagramacion.md)
