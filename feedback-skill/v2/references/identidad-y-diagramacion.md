@@ -15,6 +15,14 @@ Negro y blanco son la base; coral y cian aportan ritmo y función, nunca están 
 | Filete | `#E4E6E6` | divisores | solo líneas |
 Para destacar una cifra "en cian": cifra en negro + filete o barra cian encima.
 
+## Geometría de marca / flechas y planos diagonales
+Tres SVG vectoriales editables con fondo transparente, aprobados como excepción a la regla de degradados:
+- [Planos diagonales](../assets/design-system/feedback/elemento_feedback.svg): portadas y aperturas; ubicar en el borde derecho.
+- [Flechas superpuestas](../assets/design-system/feedback/flechas-colores-feedback.svg): composiciones laterales y transiciones.
+- [Flecha cromática](../assets/design-system/feedback/flecha-feedback.svg): separadores, cierres y detalles visuales.
+
+Conservar proporciones y degradados originales. Usar una pieza dominante por composición; reservar espacio para el texto y no cubrir datos ni logos. Admitidos en fondo blanco o negro con contraste suficiente. Los degradados no se extienden a barras, áreas, sectores, tipografía ni fondos de lectura.
+
 ## Retícula
 - Márgenes ≥ 6–7 % del ancho (≈ 72–80 px en 1080–1240 px). 12 columnas; módulos de 3, 4, 5, 6, 7 u 8.
 - Escala única de espacios: 8 · 16 · 24 · 32 · 48 · 72 · 96. Cifra↔texto 8; datos 16–24; subgrupos 32; secciones ≥ 72
