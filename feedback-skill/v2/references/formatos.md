@@ -25,6 +25,7 @@
 - En PPTX: fondo, título y fecha nativos/editables; logo y flecha como SVG independientes. Insertar el archivo SVG oficial de Feedback directamente; no redibujarlo, sustituirlo por texto ni rasterizarlo. Láminas interiores blancas por defecto.
 
 ### Láminas interiores
+- Collages sin fondo propio: usar capas sueltas, recortes con alfa real o máscaras SVG. La flecha debe continuar visible en los espacios negativos; ningún rectángulo blanco debe cortar elementos inferiores. El fondo blanco pertenece exclusivamente a la lámina.
 - Integrar los SVG de flechas con degradado en varias láminas interiores seleccionadas, además de la portada. No repetir una misma posición o tamaño como plantilla rígida.
 - **Editorial / contextual:** flecha recortada en el borde de una foto B/N o integrada en el collage; reservar un módulo despejado para texto.
 - **Concepto / estrategia:** flecha mediana como plano lateral, que dirige la lectura sin implicar relaciones de datos inexistentes.
