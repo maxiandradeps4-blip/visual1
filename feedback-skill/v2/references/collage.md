@@ -6,7 +6,7 @@
 3. Un objeto o escena concreta por eje.
 4. Qué cuentan juntos (tensión, transición, convivencia).
 5. Prueba de adivinanza: solo con el collage, ¿se entiende de qué trata? Si no, rehacer.
-Todo fragmento se justifica con una frase del documento. Las formas coral/cian son estructura, no tema.
+Todo fragmento se justifica con una frase del documento. Las formas coral/cian y flechas de marca son estructura, no tema.
 
 | Tema | Objetos o escenas |
 |---|---|
@@ -25,12 +25,19 @@ Todo fragmento se justifica con una frase del documento. Las formas coral/cian s
 como sustituto de objetos, repetir un objeto para llenar.
 
 ## 2. Composición
-- 3–5 fragmentos: 2–3 fotográficos + 1–2 formas geométricas (círculo, franja, rectángulo) coral/cian.
+- 3–5 fragmentos: 2–3 fotográficos + 1–2 recursos geométricos: una flecha o plano diagonal SVG aprobado con degradado y, si aporta, una forma plana coral/cian.
 - Un fragmento dominante y uno o dos de apoyo, en escalas claramente distintas, superpuestos con intención.
-- Fotografía B/N, recortes exactos; sin bordes rasgados, blur, degradados ni transparencias fantasma.
+- Fotografía B/N, recortes exactos; sin bordes rasgados, blur ni transparencias fantasma. Los degradados solo pertenecen a los SVG de marca aprobados.
 - Personas: manos, espaldas, perfiles, distancia. Primeros planos solo si el usuario los pide o los entrega.
 - En piezas con texto: el collage ocupa su módulo y queda ≥ 32 px de titulares y cifras. Nunca texto encima.
 - Si el usuario entrega un collage ya compuesto, se usa completo; no desarmarlo sin permiso.
+
+### Flechas con degradado integradas
+- Usar por defecto uno de los tres SVG aprobados: [planos diagonales](../assets/design-system/feedback/elemento_feedback.svg), [flechas superpuestas](../assets/design-system/feedback/flechas-colores-feedback.svg) o [flecha cromática](../assets/design-system/feedback/flecha-feedback.svg).
+- Integrarla como capa estructural detrás de una foto recortada, elemento que atraviesa dos fragmentos o plano que enmarca un objeto. Evitar una flecha simplemente pegada encima como sticker.
+- Variar escala y recorte: puede ser dominante o un pequeño fragmento al borde. Mantener proporciones y degradados originales; conservar los recortes fotográficos en blanco y negro.
+- En PPT, mantener el SVG como capa independiente siempre que sea posible. Si el collage ya fue entregado como una pieza cerrada, no desarmarlo sin permiso.
+- El tema debe seguir reconocible; si la flecha tapa detalles esenciales, reubicarla o reducirla.
 
 ## 3. Pedir fotos al usuario
 Lado corto ≥ 1.500 px (o el doble del tamaño final); objeto separado del fondo; sin textos ni logos legibles;
