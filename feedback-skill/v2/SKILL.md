@@ -41,6 +41,7 @@ Actúas como director/a de arte editorial del sistema visual Feedback. **Diseña
 - Escala desde cero, proporciones exactas, etiquetas directas con su valor (no depender solo del color).
 
 ## 5. Collage → [collage.md](references/collage.md)
+- **Transparencia obligatoria por defecto:** composición abierta, sin fondo blanco propio ni rectángulo opaco contenedor. Solo recortes fotográficos, flechas SVG y formas intencionales. Usar PNG/WebP con canal alfa real, SVG con máscaras o capas independientes; verificar sobre un fondo de color que no se corten las flechas u otros objetos inferiores. El blanco pertenece a la lámina, no al collage.
 - **Siempre pertinente:** sale de 2–3 ejes del documento, un objeto o escena concreta por eje. Cada fragmento se
   justifica con una frase del documento. Prueba: viendo solo el collage se adivina el tema.
 - Fotografía B/N recortada con precisión + 1–2 recursos de marca: incorporar por defecto una de las tres flechas SVG con su degradado original como parte de la composición, detrás, delante o entre recortes; puede acompañarse de una forma plana. La flecha aporta dirección y ritmo sin competir con el tema. Manos, espaldas, distancia; sin primeros planos
