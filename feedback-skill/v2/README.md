@@ -1,6 +1,9 @@
 # Feedback Design v2.0.0 · documentación web
 
-Versión de referencia: 26 de noviembre de 2026. Esta carpeta contiene las instrucciones y seis referencias de la skill entregada desde Claude. No es el paquete instalable completo: el ZIP original contiene además los tokens, logo, scripts y UI UX Pro Max v2.15.0 (MIT).
+Versión de referencia: 26 de noviembre de 2026. Actualización de identidad: 3 de diciembre de 2026.
+
+### Portadas PPT
+Fondo negro obligatorio, logo Feedback SVG en negativo, título blanco y una sola flecha vectorial de marca. Las instrucciones y los recursos actualizados están en [SKILL.md](SKILL.md) y [Formatos](references/formatos.md). El logo original SVG se incluye en `assets/logo-feedback-original.svg`; los tres elementos gráficos y el logo negativo están en `assets/design-system/feedback/`. Esta carpeta contiene las instrucciones y seis referencias de la skill entregada desde Claude. No es el paquete instalable completo: el ZIP original contiene además los tokens, logo, scripts y UI UX Pro Max v2.15.0 (MIT).
 
 - [Instrucciones](SKILL.md)
 - [Identidad y diagramación](references/identidad-y-diagramacion.md)
