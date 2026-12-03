@@ -15,6 +15,16 @@
 
 ## Presentaciones
 - Mantener contenido, orden y número de láminas. Portadillas: título breve, aire y flecha geométrica gigante.
+
+### Portada PPT obligatoria
+- Fondo negro pleno `#000000` en toda portada de presentación Feedback.
+- Logo Feedback en negativo, arriba a la izquierda, con proporciones originales y acentos coral/cian intactos: [SVG](../assets/design-system/feedback/logo-feedback-negativo.svg).
+- Una única pieza de marca a la derecha, pudiendo recortarse al borde: [planos diagonales](../assets/design-system/feedback/elemento_feedback.svg), [flechas superpuestas](../assets/design-system/feedback/flechas-colores-feedback.svg) o [flecha cromática](../assets/design-system/feedback/flecha-feedback.svg). No deformar ni cubrir información.
+- Título blanco en Baskerville MT Std Regular, alineado a la izquierda. Fecha y subtítulo, si existen, en Akzidenz-Grotesk Pro, blancos. No añadir texto ficticio a una entrega real.
+- Retícula 16:9 por defecto, márgenes amplios (6–7 %), título en centro-izquierda y fecha abajo a la izquierda. Sin fotos ni adornos adicionales.
+- En PPTX: fondo, título y fecha nativos/editables; logo y flecha como SVG independientes. Láminas interiores blancas por defecto.
+
+### Láminas interiores
 - Tablas: todas las celdas; encabezados claros; líneas finas. Diagramas: solo conexiones reales.
 - **PPTX editable** = texto, formas, tablas y gráficos nativos. Láminas-imagen solo si se piden, sin llamarlas editables.
 
