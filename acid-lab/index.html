@@ -219,13 +219,43 @@ function restorePattern(data){
  $('#patternStatus').textContent='Patrón cargado · '+bpm+' BPM · 16 pasos. Pulsa REPRODUCIR para escucharlo.';
  $('#patternLinkBox').hidden=true;
 }
-function makePatternLink(){
- const url=new URL(location.href);
- // JSON consists exclusively of ASCII keys, numbers, booleans and fixed option strings.
- url.hash='pattern='+btoa(JSON.stringify(snapshotPattern())).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
- return url.href;
+// Compact v1 link: fixed binary fields, URL-safe Base64 without padding.
+const linkAlphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const linkDrums=['kick','lowkick','808','roll','snare','hat','open','bell','accent','slide'];
+const linkRanges=['cutoff','res','env','decay','drive','density','delayMix','delayFeedback','reverbMix','cosmoMix','cosmoSize','cosmoActivity','cosmoSpace'];
+const linkNotes=[null,0,3,5,7,10],linkModes=['mosaic','haze','reverse','glitch'];
+function encodeCompactPattern(data){
+ const p=validatePattern(data),bytes=new Uint8Array(42);let pos=0;
+ bytes[pos++]=p.bpm-80;
+ for(const k of linkDrums){let mask=0;p.pattern[k].forEach((v,i)=>{if(v)mask|=1<<i});bytes[pos++]=mask&255;bytes[pos++]=mask>>>8}
+ // 16 notes, each stored as three bits.
+ for(let i=0;i<16;i++){const bit=i*3,at=pos+(bit>>3),shift=bit&7,v=linkNotes.indexOf(p.pattern.bass[i]);bytes[at]|=v<<shift;if(shift>5)bytes[at+1]|=v>>>(8-shift)}
+ pos+=6;
+ for(const k of linkRanges)bytes[pos++]=Math.round(p.settings[k]);
+ const flags=patternSelects.key.indexOf(p.settings.key)|(patternSelects.swing.indexOf(p.settings.swing)<<3)|(patternSelects.exportBars.indexOf(p.settings.exportBars)<<5)|(linkModes.indexOf(p.cosmoMode)<<8)|(Number(p.cosmoBypass)<<10);
+ bytes[pos++]=flags&255;bytes[pos++]=flags>>>8;
+ if(pos!==bytes.length)throw Error('Error al codificar el patrón.');
+ let out='';for(let i=0;i<bytes.length;i+=3){const v=(bytes[i]<<16)|(bytes[i+1]<<8)|bytes[i+2];out+=linkAlphabet[(v>>>18)&63]+linkAlphabet[(v>>>12)&63]+linkAlphabet[(v>>>6)&63]+linkAlphabet[v&63]}
+ return out;
 }
-function decodePatternLink(hash){
+function decodeCompactPattern(raw){
+ if(raw.length!==56||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace compacto inválido.');
+ const bytes=new Uint8Array(42);for(let i=0,j=0;i<raw.length;i+=4){const v=(linkAlphabet.indexOf(raw[i])<<18)|(linkAlphabet.indexOf(raw[i+1])<<12)|(linkAlphabet.indexOf(raw[i+2])<<6)|linkAlphabet.indexOf(raw[i+3]);bytes[j++]=(v>>>16)&255;bytes[j++]=(v>>>8)&255;bytes[j++]=v&255}
+ let pos=0;const bpm=80+bytes[pos++],pattern={},settings={};
+ for(const k of linkDrums){const mask=bytes[pos++]|(bytes[pos++]<<8);pattern[k]=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)))}
+ pattern.bass=Array.from({length:16},(_,i)=>{const bit=i*3,at=pos+(bit>>3),shift=bit&7;return linkNotes[((bytes[at]|(bytes[at+1]<<8))>>>shift)&7]});pos+=6;
+ for(const k of linkRanges)settings[k]=bytes[pos++];
+ const flags=bytes[pos++]|(bytes[pos++]<<8);if(flags&~2047)throw Error('Enlace compacto inválido.');
+ settings.key=patternSelects.key[flags&7];settings.swing=patternSelects.swing[(flags>>>3)&3];settings.exportBars=patternSelects.exportBars[(flags>>>5)&7];
+ const data={format:'emepetres-pattern',version:1,steps:16,bpm,pattern,settings,cosmoMode:linkModes[(flags>>>8)&3],cosmoBypass:Boolean(flags&1024)};
+ validatePattern(data);return data;
+}
+function makePatternLink(){
+ const url=new URL(location.href);url.search='';url.pathname=url.pathname.replace(/\/index\.html$/,'/');url.hash='p1='+encodeCompactPattern(snapshotPattern());return url.href;
+}
+function isPatternHash(hash){return hash.startsWith('#p1=')||hash.startsWith('#pattern=')}
+function decodePatternLink(hash){return hash.startsWith('#p1=')?decodeCompactPattern(hash.slice(4)):decodeLegacyPatternLink(hash)}
+function decodeLegacyPatternLink(hash){
  const raw=hash.slice('#pattern='.length);if(!raw||raw.length>16000||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace inválido.');
  const base=raw.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,'=')));
 }
@@ -241,9 +271,9 @@ $('#copyPattern').onclick=()=>copyPatternLink(makePatternLink());
 $('#sharePattern').onclick=async()=>{const url=makePatternLink();showPatternLink(url);try{if(navigator.share){await navigator.share({title:'Emepetres.mp3 — '+bpm+' BPM',text:'Abre y remezcla mi patrón de acid techno.',url});$('#patternStatus').textContent='Patrón compartido.';return}}catch(e){if(e.name==='AbortError')return}await copyPatternLink(url)};
 $('#savePattern').onclick=()=>{const file=new File([JSON.stringify(snapshotPattern(),null,2)],'Emepetres-'+bpm+'BPM.pattern.json',{type:'application/json'});downloadAudio(file);$('#patternStatus').textContent='Patrón guardado como archivo JSON editable.'};
 $('#loadPattern').onclick=()=>$('#patternFile').click();
-$('#patternFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>65536)throw Error('Archivo demasiado grande.');restorePattern(JSON.parse(await file.text()));if(location.hash.startsWith('#pattern='))history.replaceState(null,'',location.pathname+location.search)}catch(err){$('#patternStatus').textContent='No se pudo abrir: '+(err.message||'archivo inválido')}finally{e.target.value=''}};
+$('#patternFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>65536)throw Error('Archivo demasiado grande.');restorePattern(JSON.parse(await file.text()));if(isPatternHash(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(err){$('#patternStatus').textContent='No se pudo abrir: '+(err.message||'archivo inválido')}finally{e.target.value=''}};
 $('#patternLink').onclick=e=>e.target.select();
-function loadSharedPattern(){if(!location.hash.startsWith('#pattern='))return;try{restorePattern(decodePatternLink(location.hash))}catch(e){$('#patternStatus').textContent='No se pudo abrir el enlace: '+(e.message||'patrón inválido')}}
+function loadSharedPattern(){if(!isPatternHash(location.hash))return;try{restorePattern(decodePatternLink(location.hash))}catch(e){$('#patternStatus').textContent='No se pudo abrir el enlace: '+(e.message||'patrón inválido')}}
 let exportedFile=null;
 function encodeWav(buffer){const channels=buffer.numberOfChannels,frames=buffer.length,bytes=frames*channels*2,ab=new ArrayBuffer(44+bytes),view=new DataView(ab);const str=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))};str(0,'RIFF');view.setUint32(4,36+bytes,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,buffer.sampleRate,true);view.setUint32(28,buffer.sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,bytes,true);const data=Array.from({length:channels},(_,i)=>buffer.getChannelData(i));let peak=0;for(const ch of data){for(let i=0;i<frames;i++)peak=Math.max(peak,Math.abs(ch[i]))}const gain=peak>.97?.97/peak:1;let off=44;for(let i=0;i<frames;i++){for(let c=0;c<channels;c++){const v=Math.max(-1,Math.min(1,data[c][i]*gain));view.setInt16(off,Math.round(v*(v<0?32768:32767)),true);off+=2}}return new Blob([ab],{type:'audio/wav'})}
 function downloadAudio(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
