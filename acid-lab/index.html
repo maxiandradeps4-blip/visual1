@@ -30,7 +30,7 @@ body{background:radial-gradient(circle at 12% 0%,#e9f1ff 0,transparent 28%),line
 <header class="top"><div class="brand"><span class="mark">MP3</span> Emepetres.mp3</div><div class="edition">ACID LAB&nbsp; / &nbsp;MAXI EDITION</div></header>
 <section class="hero"><div><div class="eyebrow">Una máquina para la noche · edición especial</div><h1>Emepetres<span>.mp3</span></h1><p>Sábado 05/12 · Mr Sabroso feat. Blondie</p></div><div class="hero-note">SANTIAGO, CL<br>05 DIC 2026<br>16 PASOS · 303 · HASTA TARDE</div></section>
 <section class="transport"><div class="transport-left"><button class="btn primary" id="play"><span class="play-icon">▶</span>REPRODUCIR</button><button class="btn stop" id="stop">■&nbsp; STOP</button><button class="btn" id="random">⤨&nbsp; MUTAR</button><button class="btn" id="clear">CLEAR</button></div><div class="tempo-control"><button class="btn tiny" id="bpmDown">−</button><div class="tempo"><strong id="bpmRead">132</strong><small>BPM</small></div><button class="btn tiny" id="bpmUp">+</button></div><div class="meter"><span class="led" id="led"></span><small id="status">SECUENCIADOR LISTO</small></div></section>
-<div class="layout"><section class="panel"><div class="panel-head"><div class="panel-title">01 / Drum machine</div><div class="panel-sub">16-STEP SEQUENCER</div></div><div class="sequence" id="grid"></div><div class="step-labels"><span></span></div><div class="divider"></div><div class="panel-head" style="margin-bottom:12px"><div class="panel-title">02 / Acid bass</div><div class="panel-sub">NOTE / ACCENT / SLIDE</div></div><div class="sequence" id="bassGrid"></div><div class="step-labels" id="bassLabels"><span></span></div><div class="divider"></div><div class="accent-row" id="accentGrid"><span class="track-name">ACCENT</span></div></section>
+<div class="layout"><section class="panel"><div class="panel-head"><div class="panel-title">01 / Drums & melodic stabs</div><div class="panel-sub">16-STEP SEQUENCER</div></div><div class="sequence" id="grid"></div><div class="step-labels"><span></span></div><div class="divider"></div><div class="panel-head" style="margin-bottom:12px"><div class="panel-title">02 / Acid bass</div><div class="panel-sub">NOTE / ACCENT / SLIDE</div></div><div class="sequence" id="bassGrid"></div><div class="step-labels" id="bassLabels"><span></span></div><div class="divider"></div><div class="accent-row" id="accentGrid"><span class="track-name">ACCENT</span></div></section>
 <aside class="side"><section class="panel"><div class="panel-head"><div class="panel-title">03 / 303 engine</div><div class="panel-sub">MONO SYNTH</div></div><div class="knobs">
 <div class="control"><label>CUTOFF <output id="cutoffOut">58%</output></label><input id="cutoff" type="range" min="0" max="100" value="58"></div><div class="control"><label>RESONANCE <output id="resOut">72%</output></label><input id="res" type="range" min="0" max="100" value="72"></div>
 <div class="control"><label>ENV MOD <output id="envOut">68%</output></label><input id="env" type="range" min="0" max="100" value="68"></div><div class="control"><label>DECAY <output id="decayOut">42%</output></label><input id="decay" type="range" min="0" max="100" value="42"></div>
@@ -42,10 +42,10 @@ body{background:radial-gradient(circle at 12% 0%,#e9f1ff 0,transparent 28%),line
 <section class="panel export-panel" aria-label="Exportar canción"><div class="panel-head"><div class="panel-title">08 / Exportar canción</div><div class="panel-sub">WAV · 44.1 kHz · STEREO</div></div><div class="export-controls"><label class="select-control">DURACIÓN<select id="exportBars"><option value="4">4 compases</option><option value="8">8 compases</option><option value="16" selected>16 compases</option><option value="32">32 compases</option><option value="64">64 compases</option></select></label><button class="btn primary" id="exportWav">EXPORTAR WAV</button><button class="btn" id="shareWav" disabled>COMPARTIR AUDIO</button></div><p id="exportStatus" role="status" aria-live="polite">Exporta el patrón actual con sus sonidos, tempo y efectos.</p></section><footer class="footer"><span>Emepetres.mp3&nbsp; / &nbsp;MAXI 36</span><span>MR SABROSO&nbsp; × &nbsp;BLONDIE&nbsp; / &nbsp;RITMO PARA BAILAR</span></footer></main><div class="toast" id="toast"></div>
 <script>
 (()=>{'use strict';
-const tracks=[{id:'kick',name:'KICK',color:'#d2ff45'},{id:'lowkick',name:'LOW KICK',color:'#ffbd63'},{id:'808',name:'808 SUB',color:'#ff91b9'},{id:'roll',name:'ROLL BASS',color:'#8de08b'},{id:'snare',name:'SNARE',color:'#ff7048'},{id:'hat',name:'CLOSED HAT',color:'#69d9d1'},{id:'open',name:'OPEN HAT',color:'#b6a4ff'},{id:'bell',name:'COWBELL',color:'#ffc95c'}];
-let pattern={kick:Array(16).fill(false),lowkick:Array(16).fill(false),808:Array(16).fill(false),roll:Array(16).fill(false),snare:Array(16).fill(false),hat:Array(16).fill(false),open:Array(16).fill(false),bell:Array(16).fill(false),bass:Array(16).fill(null),accent:Array(16).fill(false),slide:Array(16).fill(false)};
+const tracks=[{id:'kick',name:'KICK',color:'#d2ff45'},{id:'lowkick',name:'LOW KICK',color:'#ffbd63'},{id:'808',name:'808 SUB',color:'#ff91b9'},{id:'roll',name:'ROLL BASS',color:'#8de08b'},{id:'snare',name:'SNARE',color:'#ff7048'},{id:'hat',name:'CLOSED HAT',color:'#69d9d1'},{id:'open',name:'OPEN HAT',color:'#b6a4ff'},{id:'bell',name:'COWBELL',color:'#ffc95c'},{id:'pluck',name:'PLUCK',color:'#7699ed'},{id:'brass',name:'BRASS',color:'#d18ada'}];
+let pattern={kick:Array(16).fill(false),lowkick:Array(16).fill(false),808:Array(16).fill(false),roll:Array(16).fill(false),snare:Array(16).fill(false),hat:Array(16).fill(false),open:Array(16).fill(false),bell:Array(16).fill(false),pluck:Array(16).fill(false),brass:Array(16).fill(false),bass:Array(16).fill(null),accent:Array(16).fill(false),slide:Array(16).fill(false)};
 let bpm=132,playing=false,step=0,timer=null,audio=null,masterIn=null,masterDelay=null,masterFeedback=null,masterDelayWet=null,masterReverb=null,masterReverbWet=null,nextTime=0,lastBassFreq=0;const $=s=>document.querySelector(s),grid=$('#grid'),bassGrid=$('#bassGrid'),accentGrid=$('#accentGrid');
-function seed(){pattern.kick=[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0].map(Boolean);pattern.lowkick=[0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0].map(Boolean);pattern[808]=[1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0].map(Boolean);pattern.roll=[1,1,0,1,1,0,1,1,1,0,1,1,0,1,1,0].map(Boolean);pattern.snare=[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0].map(Boolean);pattern.hat=Array.from({length:16},(_,i)=>i%2===0);pattern.open=[0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0].map(Boolean);pattern.bell=Array.from({length:16},(_,i)=>[3,11].includes(i));pattern.bass=[0,null,7,null,3,null,0,null,10,null,7,null,5,null,3,null];pattern.accent=Array.from({length:16},(_,i)=>[0,4,8,12].includes(i));pattern.slide=Array.from({length:16},(_,i)=>[3,11].includes(i));}
+function seed(){pattern.kick=[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0].map(Boolean);pattern.lowkick=[0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0].map(Boolean);pattern[808]=[1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0].map(Boolean);pattern.roll=[1,1,0,1,1,0,1,1,1,0,1,1,0,1,1,0].map(Boolean);pattern.snare=[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0].map(Boolean);pattern.hat=Array.from({length:16},(_,i)=>i%2===0);pattern.open=[0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0].map(Boolean);pattern.bell=Array.from({length:16},(_,i)=>[3,11].includes(i));pattern.pluck=Array.from({length:16},(_,i)=>[3,7,11,15].includes(i));pattern.brass=Array.from({length:16},(_,i)=>[6,14].includes(i));pattern.bass=[0,null,7,null,3,null,0,null,10,null,7,null,5,null,3,null];pattern.accent=Array.from({length:16},(_,i)=>[0,4,8,12].includes(i));pattern.slide=Array.from({length:16},(_,i)=>[3,11].includes(i));}
 seed();
 function makeGrid(){grid.innerHTML='';tracks.forEach(t=>{const name=document.createElement('div');name.className='track-name';name.innerHTML=`<b style="--track:${t.color}"></b>${t.name}`;grid.append(name);pattern[t.id].forEach((on,i)=>{const b=document.createElement('button');b.className='step'+(on?' active':'')+(i%4===0?' bar':'');b.style.setProperty('--track',t.color);b.setAttribute('aria-label',`${t.name}, paso ${i+1}`);b.onclick=()=>{pattern[t.id][i]=!pattern[t.id][i];b.classList.toggle('active',pattern[t.id][i]);preview(t.id,i);flashPreview(b)};grid.append(b)})});
 const labels=$('.step-labels');labels.innerHTML='<span></span>'+Array.from({length:16},(_,i)=>`<span>${i%4===0?String(i+1).padStart(2,'0'):''}</span>`).join('');
@@ -110,7 +110,24 @@ function hat(t,open=false){noiseHit(t,open?.32:.055,open?5500:7000,open?.18:.11)
 function bell(t){noiseHit(t,.012,3200,.055);[560,845,1210].forEach((freq,i)=>{const o=audio.createOscillator(),f=audio.createBiquadFilter(),g=audio.createGain();o.type='square';o.frequency.value=freq;f.type='bandpass';f.frequency.value=freq;f.Q.value=1.8;const length=[.038,.052,.03][i];g.gain.setValueAtTime([.09,.07,.035][i],t);g.gain.exponentialRampToValueAtTime(.001,t+length);o.connect(f);f.connect(g);masterConnect(g);o.start(t);o.stop(t+length+.005)})}
 function midiHz(n){return 440*Math.pow(2,(n-69)/12)}
 function bass(t,i){const degree=pattern.bass[i];if(degree===null){lastBassFreq=0;return}const root=Number($('#key').value),oct=Math.random()<.09?12:0,freq=midiHz(root+degree-12+oct);const osc=audio.createOscillator(),filter=audio.createBiquadFilter(),env=audio.createGain(),drive=audio.createWaveShaper();osc.type='sawtooth';osc.frequency.setValueAtTime(lastBassFreq&&pattern.slide[(i+15)%16]?lastBassFreq:freq,t);if(lastBassFreq&&pattern.slide[(i+15)%16])osc.frequency.exponentialRampToValueAtTime(freq,t+.045);lastBassFreq=freq;filter.type='lowpass';const cutoff=180+Number($('#cutoff').value)*20,res=1+Number($('#res').value)*.13,amount=Number($('#env').value)/100,accent=pattern.accent[i]?1.6:1;filter.Q.value=res;filter.frequency.setValueAtTime(cutoff,t);filter.frequency.exponentialRampToValueAtTime(Math.min(14000,cutoff+amount*7200*accent),t+.012);filter.frequency.exponentialRampToValueAtTime(Math.max(75,cutoff*.72),t+.06+Number($('#decay').value)*.004);env.gain.setValueAtTime(pattern.accent[i]?.42:.27,t);env.gain.exponentialRampToValueAtTime(.001,t+.12+Number($('#decay').value)*.005);const curve=new Float32Array(256);const driveAmt=Number($('#drive').value)/100;for(let k=0;k<curve.length;k++){const x=k*2/curve.length-1;curve[k]=Math.tanh(x*(1+driveAmt*18))}drive.curve=curve;osc.connect(drive);drive.connect(filter);filter.connect(env);masterConnect(env);osc.start(t);osc.stop(t+.25)}
-function triggerTrack(id,t,i){switch(id){case 'kick':kick(t);break;case 'lowkick':lowKick(t);break;case '808':sub808(t);break;case 'roll':rollingBass(t,i);break;case 'snare':snare(t);break;case 'hat':hat(t);break;case 'open':hat(t,true);break;case 'bell':bell(t);break;case 'bass':bass(t,i);break;}}
+// Short tonal instruments, pitched in the selected key.
+function pluck(t,i){
+ const root=Number($('#key').value),degree=pattern.bass[i]??[0,7,3,5][Math.floor(i/4)%4],freq=midiHz(root+24+degree);
+ const osc=audio.createOscillator(),harm=audio.createOscillator(),hg=audio.createGain(),filter=audio.createBiquadFilter(),g=audio.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(freq,t);harm.type='sine';harm.frequency.setValueAtTime(freq*2,t);hg.gain.setValueAtTime(.38,t);hg.gain.exponentialRampToValueAtTime(.001,t+.055);
+ filter.type='lowpass';filter.Q.value=1.1;filter.frequency.setValueAtTime(5800,t);filter.frequency.exponentialRampToValueAtTime(900,t+.095);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.16,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+.125);
+ osc.connect(filter);harm.connect(hg);hg.connect(filter);filter.connect(g);masterConnect(g);osc.start(t);harm.start(t);osc.stop(t+.14);harm.stop(t+.14);
+}
+function brass(t,i){
+ const root=Number($('#key').value)+12,g=audio.createGain(),filter=audio.createBiquadFilter();
+ // Minor triad, three slightly detuned saw voices, sharp filter-envelope stab.
+ filter.type='lowpass';filter.Q.value=1.25;filter.frequency.setValueAtTime(750,t);filter.frequency.exponentialRampToValueAtTime(3400,t+.012);filter.frequency.exponentialRampToValueAtTime(520,t+.095);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.125,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.145);
+ [0,3,7].forEach((degree,j)=>{const o=audio.createOscillator(),level=audio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(midiHz(root+degree),t);o.detune.value=[-5,0,6][j];level.gain.value=[.42,.27,.31][j];o.connect(level);level.connect(filter);o.start(t);o.stop(t+.16)});
+ filter.connect(g);masterConnect(g);
+}
+function triggerTrack(id,t,i){switch(id){case 'kick':kick(t);break;case 'lowkick':lowKick(t);break;case '808':sub808(t);break;case 'roll':rollingBass(t,i);break;case 'snare':snare(t);break;case 'hat':hat(t);break;case 'open':hat(t,true);break;case 'bell':bell(t);break;case 'pluck':pluck(t,i);break;case 'brass':brass(t,i);break;case 'bass':bass(t,i);break;}}
 function scheduleStep(t,i){tracks.forEach(tr=>{if(pattern[tr.id][i])triggerTrack(tr.id,t,i)});bass(t,i);scheduleCosmo(t,i)}
 function preview(id,i,note){try{audioInit();const oldFreq=lastBassFreq,oldNote=pattern.bass[i];try{if(id==='bass'){pattern.bass[i]=note??oldNote??0;lastBassFreq=0}const t=audio.currentTime+.012;triggerTrack(id,t,i);if(cosmoMix()>0){const delay=60/bpm/4;scheduleCosmo(t+delay,i);scheduleCosmo(t+delay*2,i+1)}}finally{pattern.bass[i]=oldNote;lastBassFreq=oldFreq}}catch(e){toast('AUDIO NO DISPONIBLE')}}
 function flashPreview(b){b.classList.add('preview');setTimeout(()=>b.classList.remove('preview'),140)}
@@ -185,24 +202,30 @@ function mutate(){
     if(pattern.roll.filter(Boolean).length>=target)break;
     for(const i of freeSteps.filter(i=>i%4===pos))pattern.roll[i]=true;
   }
+  // Sparse repeated melodic counter-rhythms: no competing pluck/brass hits.
+  const pluckMotif=pick([[3,7],[1,5],[3,5],[1,7],[3]]);
+  const brassMotif=pick([[2,6],[6],[2],[4]]);
+  pattern.pluck=Array.from({length:16},(_,i)=>pluckMotif.includes(i%8));
+  pattern.brass=Array.from({length:16},(_,i)=>brassMotif.includes(i%8)&&!pattern.pluck[i]);
+  if(d>.75&&Math.random()<.4&&!pattern.brass[13])pattern.pluck[13]=true;
   makeGrid();toast('PATRÓN ACID TECHNO MUTADO')
 }
 function toast(txt){const t=$('#toast');t.textContent=txt;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1100)}
 function clearPattern(){Object.keys(pattern).forEach(k=>pattern[k]=k==='bass'?Array(16).fill(null):Array(16).fill(false));makeGrid();toast('PATRÓN BORRADO')}
 $('#play').onclick=()=>playing?stop():start();$('#stop').onclick=stop;$('#random').onclick=mutate;$('#newPattern').onclick=mutate;$('#clear').onclick=clearPattern;$('#fill').onclick=()=>{[2,6,10,14].forEach(i=>{pattern.snare[i]=true;pattern.bell[i]=Math.random()<.7});makeGrid();toast('FILL AÑADIDO')};$('#bpmDown').onclick=()=>setBpm(bpm-1);$('#bpmUp').onclick=()=>setBpm(bpm+1);function setBpm(v){bpm=Math.max(80,Math.min(160,v));$('#bpmRead').textContent=bpm;syncMasterFX();if(playing){clearInterval(timer);timer=setInterval(tick,(60/bpm/4)*1000)}}
 // Versioned, portable pattern files and self-contained share links.
-const patternKeys=['kick','lowkick','808','roll','snare','hat','open','bell','bass','accent','slide'];
+const patternKeys=['kick','lowkick','808','roll','snare','hat','open','bell','bass','accent','slide','pluck','brass'];
 const patternRanges={cutoff:[0,100],res:[0,100],env:[0,100],decay:[0,100],drive:[0,100],density:[25,100],delayMix:[0,60],delayFeedback:[0,70],reverbMix:[0,60],cosmoMix:[0,100],cosmoSize:[30,240],cosmoActivity:[0,100],cosmoSpace:[0,100]};
 const patternSelects={key:['45','41','48','43','50'],swing:['0','0.08','0.16','0.24'],exportBars:['4','8','16','32','64']};
 function snapshotPattern(){
  const settings={};for(const id of Object.keys(patternRanges))settings[id]=Number($('#'+id).value);for(const id of Object.keys(patternSelects))settings[id]=$('#'+id).value;
- return {format:'emepetres-pattern',version:1,bpm,steps:16,pattern:Object.fromEntries(patternKeys.map(k=>[k,pattern[k].slice()])),settings,cosmoMode,cosmoBypass};
+ return {format:'emepetres-pattern',version:2,bpm,steps:16,pattern:Object.fromEntries(patternKeys.map(k=>[k,pattern[k].slice()])),settings,cosmoMode,cosmoBypass};
 }
 function validatePattern(data){
- if(!data||data.format!=='emepetres-pattern'||data.version!==1||data.steps!==16)throw Error('Formato de patrón no compatible.');
+ if(!data||data.format!=='emepetres-pattern'||![1,2].includes(data.version)||data.steps!==16)throw Error('Formato de patrón no compatible.');
  if(!Number.isInteger(data.bpm)||data.bpm<80||data.bpm>160)throw Error('Tempo inválido.');
  const p={},settings={};
- for(const k of patternKeys){const a=data.pattern?.[k];if(!Array.isArray(a)||a.length!==16||!a.every(v=>k==='bass'?(v===null||[0,3,5,7,10].includes(v)):typeof v==='boolean'))throw Error('Secuencia inválida: '+k);p[k]=a.slice()}
+ for(const k of patternKeys){const a=data.version===1&&['pluck','brass'].includes(k)?(data.pattern?.[k]??Array(16).fill(false)):data.pattern?.[k];if(!Array.isArray(a)||a.length!==16||!a.every(v=>k==='bass'?(v===null||[0,3,5,7,10].includes(v)):typeof v==='boolean'))throw Error('Secuencia inválida: '+k);p[k]=a.slice()}
  for(const [id,[min,max]] of Object.entries(patternRanges)){const v=data.settings?.[id];if(!Number.isFinite(v)||v<min||v>max)throw Error('Ajuste inválido: '+id);settings[id]=v}
  for(const [id,options] of Object.entries(patternSelects)){const v=data.settings?.[id];if(!options.includes(v))throw Error('Ajuste inválido: '+id);settings[id]=v}
  if(!['mosaic','haze','reverse','glitch'].includes(data.cosmoMode)||typeof data.cosmoBypass!=='boolean')throw Error('Efecto granular inválido.');
@@ -219,13 +242,13 @@ function restorePattern(data){
  $('#patternStatus').textContent='Patrón cargado · '+bpm+' BPM · 16 pasos. Pulsa REPRODUCIR para escucharlo.';
  $('#patternLinkBox').hidden=true;
 }
-// Compact v1 link: fixed binary fields, URL-safe Base64 without padding.
+// Compact v2 link appends two 16-bit melodic masks and two reserved bytes. v1 remains readable.
 const linkAlphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const linkDrums=['kick','lowkick','808','roll','snare','hat','open','bell','accent','slide'];
 const linkRanges=['cutoff','res','env','decay','drive','density','delayMix','delayFeedback','reverbMix','cosmoMix','cosmoSize','cosmoActivity','cosmoSpace'];
 const linkNotes=[null,0,3,5,7,10],linkModes=['mosaic','haze','reverse','glitch'];
 function encodeCompactPattern(data){
- const p=validatePattern(data),bytes=new Uint8Array(42);let pos=0;
+ const p=validatePattern(data),bytes=new Uint8Array(48);let pos=0;
  bytes[pos++]=p.bpm-80;
  for(const k of linkDrums){let mask=0;p.pattern[k].forEach((v,i)=>{if(v)mask|=1<<i});bytes[pos++]=mask&255;bytes[pos++]=mask>>>8}
  // 16 notes, each stored as three bits.
@@ -234,27 +257,30 @@ function encodeCompactPattern(data){
  for(const k of linkRanges)bytes[pos++]=Math.round(p.settings[k]);
  const flags=patternSelects.key.indexOf(p.settings.key)|(patternSelects.swing.indexOf(p.settings.swing)<<3)|(patternSelects.exportBars.indexOf(p.settings.exportBars)<<5)|(linkModes.indexOf(p.cosmoMode)<<8)|(Number(p.cosmoBypass)<<10);
  bytes[pos++]=flags&255;bytes[pos++]=flags>>>8;
+ for(const k of ['pluck','brass']){let mask=0;p.pattern[k].forEach((v,i)=>{if(v)mask|=1<<i});bytes[pos++]=mask&255;bytes[pos++]=mask>>>8}pos+=2;
  if(pos!==bytes.length)throw Error('Error al codificar el patrón.');
  let out='';for(let i=0;i<bytes.length;i+=3){const v=(bytes[i]<<16)|(bytes[i+1]<<8)|bytes[i+2];out+=linkAlphabet[(v>>>18)&63]+linkAlphabet[(v>>>12)&63]+linkAlphabet[(v>>>6)&63]+linkAlphabet[v&63]}
  return out;
 }
-function decodeCompactPattern(raw){
- if(raw.length!==56||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace compacto inválido.');
- const bytes=new Uint8Array(42);for(let i=0,j=0;i<raw.length;i+=4){const v=(linkAlphabet.indexOf(raw[i])<<18)|(linkAlphabet.indexOf(raw[i+1])<<12)|(linkAlphabet.indexOf(raw[i+2])<<6)|linkAlphabet.indexOf(raw[i+3]);bytes[j++]=(v>>>16)&255;bytes[j++]=(v>>>8)&255;bytes[j++]=v&255}
+function decodeCompactPattern(raw,version){
+ if(raw.length!==(version===2?64:56)||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace compacto inválido.');
+ const bytes=new Uint8Array(version===2?48:42);for(let i=0,j=0;i<raw.length;i+=4){const v=(linkAlphabet.indexOf(raw[i])<<18)|(linkAlphabet.indexOf(raw[i+1])<<12)|(linkAlphabet.indexOf(raw[i+2])<<6)|linkAlphabet.indexOf(raw[i+3]);bytes[j++]=(v>>>16)&255;bytes[j++]=(v>>>8)&255;bytes[j++]=v&255}
  let pos=0;const bpm=80+bytes[pos++],pattern={},settings={};
  for(const k of linkDrums){const mask=bytes[pos++]|(bytes[pos++]<<8);pattern[k]=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)))}
  pattern.bass=Array.from({length:16},(_,i)=>{const bit=i*3,at=pos+(bit>>3),shift=bit&7;return linkNotes[((bytes[at]|(bytes[at+1]<<8))>>>shift)&7]});pos+=6;
  for(const k of linkRanges)settings[k]=bytes[pos++];
  const flags=bytes[pos++]|(bytes[pos++]<<8);if(flags&~2047)throw Error('Enlace compacto inválido.');
  settings.key=patternSelects.key[flags&7];settings.swing=patternSelects.swing[(flags>>>3)&3];settings.exportBars=patternSelects.exportBars[(flags>>>5)&7];
- const data={format:'emepetres-pattern',version:1,steps:16,bpm,pattern,settings,cosmoMode:linkModes[(flags>>>8)&3],cosmoBypass:Boolean(flags&1024)};
+ for(const k of ['pluck','brass']){const mask=version===2?(bytes[pos++]|(bytes[pos++]<<8)):0;pattern[k]=Array.from({length:16},(_,i)=>Boolean(mask&(1<<i)))}
+ if(version===2&&(bytes[pos++]||bytes[pos++]))throw Error('Enlace compacto inválido.');
+ const data={format:'emepetres-pattern',version,steps:16,bpm,pattern,settings,cosmoMode:linkModes[(flags>>>8)&3],cosmoBypass:Boolean(flags&1024)};
  validatePattern(data);return data;
 }
 function makePatternLink(){
- const url=new URL(location.href);url.search='';url.pathname=url.pathname.replace(/\/index\.html$/,'/');url.hash='p1='+encodeCompactPattern(snapshotPattern());return url.href;
+ const url=new URL(location.href);url.search='';url.pathname=url.pathname.replace(/\/index\.html$/,'/');url.hash='p2='+encodeCompactPattern(snapshotPattern());return url.href;
 }
-function isPatternHash(hash){return hash.startsWith('#p1=')||hash.startsWith('#pattern=')}
-function decodePatternLink(hash){return hash.startsWith('#p1=')?decodeCompactPattern(hash.slice(4)):decodeLegacyPatternLink(hash)}
+function isPatternHash(hash){return hash.startsWith('#p2=')||hash.startsWith('#p1=')||hash.startsWith('#pattern=')}
+function decodePatternLink(hash){return hash.startsWith('#p2=')?decodeCompactPattern(hash.slice(4),2):hash.startsWith('#p1=')?decodeCompactPattern(hash.slice(4),1):decodeLegacyPatternLink(hash)}
 function decodeLegacyPatternLink(hash){
  const raw=hash.slice('#pattern='.length);if(!raw||raw.length>16000||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace inválido.');
  const base=raw.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,'=')));
