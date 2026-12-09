@@ -23,6 +23,7 @@ body{background:radial-gradient(circle at 12% 0%,#e9f1ff 0,transparent 28%),line
 @media(max-width:600px){.cosmo-knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body{padding:16px 10px 26px}.transport{grid-template-columns:1fr auto;padding:12px}.panel,.transport,.export-panel,.cosmo-panel{border-radius:15px}.panel{padding:14px 10px}.side>.panel+.panel{margin-top:12px}.sequence,.step-labels,.accent-row{grid-template-columns:51px repeat(16,minmax(0,1fr));gap:2px}.track-name{font-size:6.8px}.step{height:24px;border-radius:4px}.step:nth-child(4n+2){margin-left:1px}.step.current:after{border-radius:5px}.cosmo-modes{gap:4px}.cosmo-modes button{font-size:8px;padding:9px 2px}.hero h1{font-size:clamp(34px,9.5vw,54px)}}
 
+#patternStatus{font:11px/1.6 var(--mono);color:var(--muted);margin:14px 0 0}#patternLinkBox{margin-top:14px}#patternLinkBox[hidden],#patternFile[hidden]{display:none}#patternLink{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:11px var(--mono);color:var(--ink);background:#f7f9fc}.pattern-panel .export-controls{align-items:center}.pattern-panel .export-controls .btn{flex:0 1 auto}@media(max-width:560px){.pattern-panel .export-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pattern-panel .export-controls .btn{padding:10px 5px;font-size:9px}}
 </style>
 </head>
 <body><main class="shell">
@@ -37,7 +38,8 @@ body{background:radial-gradient(circle at 12% 0%,#e9f1ff 0,transparent 28%),line
 <section class="panel"><div class="panel-head"><div class="panel-title">04 / Variaciones</div><div class="panel-sub">GENERATIVE CONTROLS</div></div><div class="control"><label>DENSIDAD <output id="densityOut">62%</output></label><input id="density" type="range" min="25" max="100" value="62"></div><div class="side-actions"><button class="btn" id="newPattern">NUEVO PATRÓN</button><button class="btn" id="fill">FILL ×4</button></div></section>
 <section class="panel"><div class="panel-head"><div class="panel-title">05 / Master FX</div><div class="panel-sub">GLOBAL SEND</div></div><div class="knobs"><div class="control"><label>DELAY MIX <output id="delayMixOut">0%</output></label><input id="delayMix" type="range" min="0" max="60" value="0"></div><div class="control"><label>FEEDBACK <output id="delayFeedbackOut">0%</output></label><input id="delayFeedback" type="range" min="0" max="70" value="0"></div><div class="control full"><label>REVERB MIX <output id="reverbMixOut">0%</output></label><input id="reverbMix" type="range" min="0" max="60" value="0"></div></div></section></aside></div>
 <section class="panel cosmo-panel" aria-label="Efecto granular"><div class="panel-head"><div><div class="panel-title">06 / BONZO COSMOS</div><div class="panel-sub" style="margin-top:5px">STEREO GRANULAR FX · MICRO-LOOPS</div></div><div class="cosmo-top"><span class="cosmo-led" id="cosmoLed"></span><button class="btn cosmo-bypass" id="cosmoBypass" aria-pressed="false">BYPASS</button></div></div><div class="cosmo-modes" aria-label="Modo granular"><button class="btn" data-cosmo="mosaic" aria-pressed="true">MOSAIC</button><button class="btn" data-cosmo="haze" aria-pressed="false">HAZE</button><button class="btn" data-cosmo="reverse" aria-pressed="false">REVERSE</button><button class="btn" data-cosmo="glitch" aria-pressed="false">GLITCH</button></div><div class="knobs cosmo-knobs"><div class="control"><label>MIX <output id="cosmoMixOut">0%</output></label><input id="cosmoMix" type="range" min="0" max="100" value="0"></div><div class="control"><label>SIZE <output id="cosmoSizeOut">90 ms</output></label><input id="cosmoSize" type="range" min="30" max="240" value="90"></div><div class="control"><label>ACTIVITY <output id="cosmoActivityOut">55%</output></label><input id="cosmoActivity" type="range" min="0" max="100" value="55"></div><div class="control"><label>SPACE <output id="cosmoSpaceOut">35%</output></label><input id="cosmoSpace" type="range" min="0" max="100" value="35"></div></div><p class="cosmo-info" id="cosmoInfo">Micro-loops superpuestos a distintas velocidades y octavas. Sube MIX para activar.</p></section>
-<section class="panel export-panel" aria-label="Exportar canción"><div class="panel-head"><div class="panel-title">07 / Exportar canción</div><div class="panel-sub">WAV · 44.1 kHz · STEREO</div></div><div class="export-controls"><label class="select-control">DURACIÓN<select id="exportBars"><option value="4">4 compases</option><option value="8">8 compases</option><option value="16" selected>16 compases</option><option value="32">32 compases</option><option value="64">64 compases</option></select></label><button class="btn primary" id="exportWav">EXPORTAR WAV</button><button class="btn" id="shareWav" disabled>COMPARTIR AUDIO</button></div><p id="exportStatus" role="status" aria-live="polite">Exporta el patrón actual con sus sonidos, tempo y efectos.</p></section><footer class="footer"><span>Emepetres.mp3&nbsp; / &nbsp;MAXI 36</span><span>MR SABROSO&nbsp; × &nbsp;BLONDIE&nbsp; / &nbsp;RITMO PARA BAILAR</span></footer></main><div class="toast" id="toast"></div>
+<section class="panel export-panel pattern-panel" aria-label="Guardar y compartir patrón"><div class="panel-head"><div><div class="panel-title">07 / Guardar y compartir patrón</div><div class="panel-sub" style="margin-top:5px">16 PASOS · PROYECTO EDITABLE</div></div></div><div class="export-controls"><button class="btn primary" id="sharePattern">COMPARTIR PATRÓN</button><button class="btn" id="copyPattern">COPIAR LINK</button><button class="btn" id="savePattern">GUARDAR JSON</button><button class="btn" id="loadPattern">ABRIR PATRÓN</button><input type="file" id="patternFile" accept=".json,application/json" hidden></div><div id="patternLinkBox" hidden><label class="select-control" for="patternLink">ENLACE DEL PATRÓN</label><input id="patternLink" type="text" readonly aria-label="Enlace del patrón para compartir" spellcheck="false"></div><p id="patternStatus" role="status" aria-live="polite">Comparte la secuencia editable con su tempo, notas, sonidos y efectos. Quien abra el enlace podrá reproducirla y modificarla.</p></section>
+<section class="panel export-panel" aria-label="Exportar canción"><div class="panel-head"><div class="panel-title">08 / Exportar canción</div><div class="panel-sub">WAV · 44.1 kHz · STEREO</div></div><div class="export-controls"><label class="select-control">DURACIÓN<select id="exportBars"><option value="4">4 compases</option><option value="8">8 compases</option><option value="16" selected>16 compases</option><option value="32">32 compases</option><option value="64">64 compases</option></select></label><button class="btn primary" id="exportWav">EXPORTAR WAV</button><button class="btn" id="shareWav" disabled>COMPARTIR AUDIO</button></div><p id="exportStatus" role="status" aria-live="polite">Exporta el patrón actual con sus sonidos, tempo y efectos.</p></section><footer class="footer"><span>Emepetres.mp3&nbsp; / &nbsp;MAXI 36</span><span>MR SABROSO&nbsp; × &nbsp;BLONDIE&nbsp; / &nbsp;RITMO PARA BAILAR</span></footer></main><div class="toast" id="toast"></div>
 <script>
 (()=>{'use strict';
 const tracks=[{id:'kick',name:'KICK',color:'#d2ff45'},{id:'lowkick',name:'LOW KICK',color:'#ffbd63'},{id:'808',name:'808 SUB',color:'#ff91b9'},{id:'roll',name:'ROLL BASS',color:'#8de08b'},{id:'snare',name:'SNARE',color:'#ff7048'},{id:'hat',name:'CLOSED HAT',color:'#69d9d1'},{id:'open',name:'OPEN HAT',color:'#b6a4ff'},{id:'bell',name:'COWBELL',color:'#ffc95c'}];
@@ -188,6 +190,60 @@ function mutate(){
 function toast(txt){const t=$('#toast');t.textContent=txt;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1100)}
 function clearPattern(){Object.keys(pattern).forEach(k=>pattern[k]=k==='bass'?Array(16).fill(null):Array(16).fill(false));makeGrid();toast('PATRÓN BORRADO')}
 $('#play').onclick=()=>playing?stop():start();$('#stop').onclick=stop;$('#random').onclick=mutate;$('#newPattern').onclick=mutate;$('#clear').onclick=clearPattern;$('#fill').onclick=()=>{[2,6,10,14].forEach(i=>{pattern.snare[i]=true;pattern.bell[i]=Math.random()<.7});makeGrid();toast('FILL AÑADIDO')};$('#bpmDown').onclick=()=>setBpm(bpm-1);$('#bpmUp').onclick=()=>setBpm(bpm+1);function setBpm(v){bpm=Math.max(80,Math.min(160,v));$('#bpmRead').textContent=bpm;syncMasterFX();if(playing){clearInterval(timer);timer=setInterval(tick,(60/bpm/4)*1000)}}
+// Versioned, portable pattern files and self-contained share links.
+const patternKeys=['kick','lowkick','808','roll','snare','hat','open','bell','bass','accent','slide'];
+const patternRanges={cutoff:[0,100],res:[0,100],env:[0,100],decay:[0,100],drive:[0,100],density:[25,100],delayMix:[0,60],delayFeedback:[0,70],reverbMix:[0,60],cosmoMix:[0,100],cosmoSize:[30,240],cosmoActivity:[0,100],cosmoSpace:[0,100]};
+const patternSelects={key:['45','41','48','43','50'],swing:['0','0.08','0.16','0.24'],exportBars:['4','8','16','32','64']};
+function snapshotPattern(){
+ const settings={};for(const id of Object.keys(patternRanges))settings[id]=Number($('#'+id).value);for(const id of Object.keys(patternSelects))settings[id]=$('#'+id).value;
+ return {format:'emepetres-pattern',version:1,bpm,steps:16,pattern:Object.fromEntries(patternKeys.map(k=>[k,pattern[k].slice()])),settings,cosmoMode,cosmoBypass};
+}
+function validatePattern(data){
+ if(!data||data.format!=='emepetres-pattern'||data.version!==1||data.steps!==16)throw Error('Formato de patrón no compatible.');
+ if(!Number.isInteger(data.bpm)||data.bpm<80||data.bpm>160)throw Error('Tempo inválido.');
+ const p={},settings={};
+ for(const k of patternKeys){const a=data.pattern?.[k];if(!Array.isArray(a)||a.length!==16||!a.every(v=>k==='bass'?(v===null||[0,3,5,7,10].includes(v)):typeof v==='boolean'))throw Error('Secuencia inválida: '+k);p[k]=a.slice()}
+ for(const [id,[min,max]] of Object.entries(patternRanges)){const v=data.settings?.[id];if(!Number.isFinite(v)||v<min||v>max)throw Error('Ajuste inválido: '+id);settings[id]=v}
+ for(const [id,options] of Object.entries(patternSelects)){const v=data.settings?.[id];if(!options.includes(v))throw Error('Ajuste inválido: '+id);settings[id]=v}
+ if(!['mosaic','haze','reverse','glitch'].includes(data.cosmoMode)||typeof data.cosmoBypass!=='boolean')throw Error('Efecto granular inválido.');
+ return {bpm:data.bpm,pattern:p,settings,cosmoMode:data.cosmoMode,cosmoBypass:data.cosmoBypass};
+}
+function restorePattern(data){
+ const p=validatePattern(data);if(playing)stop();lastBassFreq=0;step=0;pattern=p.pattern;
+ for(const [id,v] of Object.entries(p.settings)){const el=$('#'+id);el.value=String(v);if(Object.prototype.hasOwnProperty.call(patternRanges,id))$('#'+id+'Out').textContent=el.value+(id==='cosmoSize'?' ms':'%')}
+ cosmoMode=p.cosmoMode;cosmoBypass=p.cosmoBypass;
+ document.querySelectorAll('[data-cosmo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cosmo===cosmoMode)));
+ $('#cosmoInfo').textContent=cosmoDescriptions[cosmoMode]+' Sube MIX para activar.';
+ $('#cosmoBypass').setAttribute('aria-pressed',String(cosmoBypass));$('#cosmoBypass').textContent=cosmoBypass?'BYPASS ON':'BYPASS';
+ setBpm(p.bpm);syncCosmo();makeGrid();
+ $('#patternStatus').textContent='Patrón cargado · '+bpm+' BPM · 16 pasos. Pulsa REPRODUCIR para escucharlo.';
+ $('#patternLinkBox').hidden=true;
+}
+function makePatternLink(){
+ const url=new URL(location.href);
+ // JSON consists exclusively of ASCII keys, numbers, booleans and fixed option strings.
+ url.hash='pattern='+btoa(JSON.stringify(snapshotPattern())).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return url.href;
+}
+function decodePatternLink(hash){
+ const raw=hash.slice('#pattern='.length);if(!raw||raw.length>16000||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('Enlace inválido.');
+ const base=raw.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(base.padEnd(Math.ceil(base.length/4)*4,'=')));
+}
+function showPatternLink(url){$('#patternLinkBox').hidden=false;$('#patternLink').value=url}
+async function copyPatternLink(url){
+ showPatternLink(url);
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$('#patternStatus').textContent='Link copiado. Envíalo a quien quieras.';return}}catch(e){}
+ const input=$('#patternLink');input.focus();input.select();
+ try{if(document.execCommand('copy')){$('#patternStatus').textContent='Link copiado. Envíalo a quien quieras.';return}}catch(e){}
+ $('#patternStatus').textContent='Copia el enlace seleccionado con tu navegador.';
+}
+$('#copyPattern').onclick=()=>copyPatternLink(makePatternLink());
+$('#sharePattern').onclick=async()=>{const url=makePatternLink();showPatternLink(url);try{if(navigator.share){await navigator.share({title:'Emepetres.mp3 — '+bpm+' BPM',text:'Abre y remezcla mi patrón de acid techno.',url});$('#patternStatus').textContent='Patrón compartido.';return}}catch(e){if(e.name==='AbortError')return}await copyPatternLink(url)};
+$('#savePattern').onclick=()=>{const file=new File([JSON.stringify(snapshotPattern(),null,2)],'Emepetres-'+bpm+'BPM.pattern.json',{type:'application/json'});downloadAudio(file);$('#patternStatus').textContent='Patrón guardado como archivo JSON editable.'};
+$('#loadPattern').onclick=()=>$('#patternFile').click();
+$('#patternFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>65536)throw Error('Archivo demasiado grande.');restorePattern(JSON.parse(await file.text()));if(location.hash.startsWith('#pattern='))history.replaceState(null,'',location.pathname+location.search)}catch(err){$('#patternStatus').textContent='No se pudo abrir: '+(err.message||'archivo inválido')}finally{e.target.value=''}};
+$('#patternLink').onclick=e=>e.target.select();
+function loadSharedPattern(){if(!location.hash.startsWith('#pattern='))return;try{restorePattern(decodePatternLink(location.hash))}catch(e){$('#patternStatus').textContent='No se pudo abrir el enlace: '+(e.message||'patrón inválido')}}
 let exportedFile=null;
 function encodeWav(buffer){const channels=buffer.numberOfChannels,frames=buffer.length,bytes=frames*channels*2,ab=new ArrayBuffer(44+bytes),view=new DataView(ab);const str=(offset,value)=>{for(let i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))};str(0,'RIFF');view.setUint32(4,36+bytes,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,buffer.sampleRate,true);view.setUint32(28,buffer.sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,bytes,true);const data=Array.from({length:channels},(_,i)=>buffer.getChannelData(i));let peak=0;for(const ch of data){for(let i=0;i<frames;i++)peak=Math.max(peak,Math.abs(ch[i]))}const gain=peak>.97?.97/peak:1;let off=44;for(let i=0;i<frames;i++){for(let c=0;c<channels;c++){const v=Math.max(-1,Math.min(1,data[c][i]*gain));view.setInt16(off,Math.round(v*(v<0?32768:32767)),true);off+=2}}return new Blob([ab],{type:'audio/wav'})}
 function downloadAudio(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
@@ -198,5 +254,7 @@ document.querySelectorAll('[data-cosmo]').forEach(b=>b.onclick=()=>{cosmoMode=b.
 $('#cosmoBypass').onclick=()=>{cosmoBypass=!cosmoBypass;$('#cosmoBypass').setAttribute('aria-pressed',String(cosmoBypass));$('#cosmoBypass').textContent=cosmoBypass?'BYPASS ON':'BYPASS';syncCosmo()};
 ['cosmoMix','cosmoSize','cosmoActivity','cosmoSpace'].forEach(id=>$('#'+id).oninput=e=>{$('#'+id+'Out').textContent=e.target.value+(id==='cosmoSize'?' ms':'%');syncCosmo()});
 ['cutoff','res','env','decay','drive','density','delayMix','delayFeedback','reverbMix'].forEach(id=>$('#'+id).oninput=e=>{$('#'+id+'Out').textContent=e.target.value+'%';syncMasterFX()});
+loadSharedPattern();
+window.addEventListener('hashchange',loadSharedPattern);
 })();
 </script></body></html>
