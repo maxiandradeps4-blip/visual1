@@ -131,15 +131,59 @@ function mutate(){
   pattern.open=Array.from({length:16},(_,i)=>offbeats.includes(i)&&Math.random()<.28+d*.18);
   pattern.open.forEach((on,i)=>{if(on)pattern.hat[i]=false});
   pattern.bell=Array.from({length:16},(_,i)=>i%2===1&&Math.random()<.08+d*.11);
-  pattern.roll=Array.from({length:16},(_,i)=>i%4!==0&&Math.random()<.65+d*.2);
+  // Techno acid: repeat a recognizable 2-beat motif, then vary its ending.
+  // Every rhythm has offbeat anchors, adjacent sixteenths for glide and space for the kick.
+  const motifs=[
+    [0,1,2,3,6,7],
+    [0,2,3,5,6,7],
+    [1,2,3,5,6],
+    [0,2,3,4,6,7],
+    [0,1,2,5,6],
+    [1,2,4,5,6,7],
+    [0,2,3,6,7],
+    [0,1,2,3,5,6,7]
+  ];
+  const candidates=motifs.filter(m=>d>.65||m.length<=6);
+  const motif=pick(candidates).slice();
+  if(d<.45&&motif.length>5){const optional=motif.filter(i=>![2,6,3,7].includes(i));if(optional.length)motif.splice(motif.indexOf(pick(optional)),1)}
+  const second=motif.slice();
+  if(d>.55&&Math.random()<.65){
+    const available=[1,3,5,7].filter(i=>!second.includes(i));
+    if(available.length)second.push(pick(available));
+  }
+  // Repeat the pitch contour, favoring the tonic. Only the ending changes.
+  const contour=Array(8).fill(0);
+  motif.forEach((i,j)=>{contour[i]=j===0||Math.random()<.58?0:pick([3,5,7,10])});
+  contour[2]=Math.random()<.8?0:7;
   pattern.bass=Array(16).fill(null);
-  pattern.bass[0]=0;
-  pattern.bass[8]=Math.random()<.72?0:7;
-  [2,4,6,10,12,14].forEach(i=>{if(Math.random()<.46+d*.22)pattern.bass[i]=pick(degreePool)});
-  [3,7,11,15].forEach(i=>{if(Math.random()<.08+d*.2)pattern.bass[i]=pick(degreePool)});
-  pattern.accent=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&([0,4,8,12].includes(i)?Math.random()<.82:Math.random()<.16));
-  pattern.slide=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&pattern.bass[(i+1)%16]!==null&&Math.random()<.26);
-  makeGrid();toast('PATRÓN TECHNO MUTADO')
+  motif.forEach(i=>{pattern.bass[i]=contour[i]});
+  second.forEach(i=>{pattern.bass[i+8]=motif.includes(i)?contour[i]:pick([0,0,3,7])});
+  const ending=second.filter(i=>i>=5&&i!==6).sort((a,b)=>b-a)[0];
+  if(ending!==undefined)pattern.bass[8+ending]=pick([0,3,5,7,10]);
+  // Accents mark the offbeats and occasional pickups, rather than random steps.
+  pattern.accent=Array.from({length:16},(_,i)=>pattern.bass[i]!==null&&(i%4===2||((i%4===3)&&Math.random()<.22)));
+  pattern.slide=Array(16).fill(false);
+  const pairs=Array.from({length:16},(_,i)=>i).filter(i=>pattern.bass[i]!==null&&pattern.bass[(i+1)%16]!==null);
+  const changing=pairs.filter(i=>pattern.bass[i]!==pattern.bass[(i+1)%16]);
+  const slidePool=changing.length?changing:pairs;
+  if(slidePool.length){
+    const first=pick(slidePool);pattern.slide[first]=true;
+    const other=slidePool.filter(i=>i!==first);
+    if(other.length)pattern.slide[pick(other)]=true;
+    other.forEach(i=>{if(Math.random()<d*.18)pattern.slide[i]=true});
+  }
+  // A separate rolling low bass fills the spaces between kick/sub hits.
+  const rollMotif=pick([[1,2,3],[1,3],[2,3],[1,2]]);
+  const lowFree=i=>!pattern.kick[i]&&!pattern.lowkick[i]&&!pattern[808][i]&&i%4!==0;
+  pattern.roll=Array.from({length:16},(_,i)=>lowFree(i)&&rollMotif.includes(i%4));
+  const freeSteps=Array.from({length:16},(_,i)=>i).filter(lowFree);
+  const target=Math.min(freeSteps.length,Math.round(6+d*4));
+  // Fill equivalent positions in both halves first, preserving a stable groove.
+  for(const pos of [3,1,2]){
+    if(pattern.roll.filter(Boolean).length>=target)break;
+    for(const i of freeSteps.filter(i=>i%4===pos))pattern.roll[i]=true;
+  }
+  makeGrid();toast('PATRÓN ACID TECHNO MUTADO')
 }
 function toast(txt){const t=$('#toast');t.textContent=txt;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1100)}
 function clearPattern(){Object.keys(pattern).forEach(k=>pattern[k]=k==='bass'?Array(16).fill(null):Array(16).fill(false));makeGrid();toast('PATRÓN BORRADO')}
