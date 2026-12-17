@@ -164,14 +164,14 @@ function renderTasks() {
   setTask('presentation',false);
 }
 function svgFor(id) {
-  const axis='<path d="M30 12 V120 H290" fill="none" stroke="#52565a" stroke-width="2"/>';
+  const axis='<path d="M30 12 V120 H290" fill="none" stroke="#505257" stroke-width="2"/>';
   const body={
-    bars:axis+'<g fill="#66727a"><rect x="55" y="76" width="45" height="44"/><rect x="130" y="54" width="45" height="66"/></g><rect x="205" y="32" width="45" height="88" fill="#a82332"/>',
-    lines:axis+'<polyline points="55,92 145,65 245,37" fill="none" stroke="#00677d" stroke-width="4"/><g fill="#a82332"><circle cx="55" cy="92" r="5"/><circle cx="145" cy="65" r="5"/><circle cx="245" cy="37" r="5"/></g>',
-    donut:'<circle cx="150" cy="72" r="46" fill="none" stroke="#66727a" stroke-width="25"/><circle cx="150" cy="72" r="46" fill="none" stroke="#a82332" stroke-width="25" stroke-dasharray="115.6 289" transform="rotate(-90 150 72)"/><circle cx="150" cy="72" r="46" fill="none" stroke="#00677d" stroke-width="25" stroke-dasharray="101.2 289" stroke-dashoffset="-115.6" transform="rotate(-90 150 72)"/>',
-    scatter:axis+'<g fill="#00677d"><circle cx="55" cy="99" r="6"/><circle cx="115" cy="70" r="6"/><circle cx="175" cy="85" r="6"/><circle cx="245" cy="35" r="6"/></g>',
-    table:'<rect x="48" y="15" width="204" height="110" fill="#fff" stroke="#52565a"/><rect x="48" y="15" width="204" height="27" fill="#d8dadd"/><path d="M48 42H252 M48 70H252 M48 98H252 M145 15V125" stroke="#52565a" fill="none"/><g font-family="Arial" font-size="12" fill="#111"><text x="60" y="61">A</text><text x="160" y="61">40</text><text x="60" y="89">B</text><text x="160" y="89">60</text><text x="60" y="117">C</text><text x="160" y="117">80</text></g>',
-    flow:'<g fill="#fff" stroke="#52565a"><rect x="8" y="48" width="77" height="42"/><rect x="111" y="48" width="77" height="42"/><rect x="214" y="48" width="77" height="42"/></g><path d="M85 69H108 M102 63L108 69L102 75 M188 69H211 M205 63L211 69L205 75" stroke="#a82332" stroke-width="3"/><g font-family="Arial" font-size="11" fill="#111" text-anchor="middle"><text x="46" y="73">Inicio</text><text x="149" y="73">Revisión</text><text x="252" y="73">Cierre</text></g>'
+    bars:axis+'<g fill="#505257"><rect x="55" y="76" width="45" height="44"/><rect x="130" y="54" width="45" height="66"/></g><rect x="205" y="32" width="45" height="88" fill="#F04D51"/>',
+    lines:axis+'<polyline points="55,92 145,65 245,37" fill="none" stroke="#0BB0D2" stroke-width="4"/><g fill="#F04D51"><circle cx="55" cy="92" r="5"/><circle cx="145" cy="65" r="5"/><circle cx="245" cy="37" r="5"/></g>',
+    donut:'<circle cx="150" cy="72" r="46" fill="none" stroke="#505257" stroke-width="25"/><circle cx="150" cy="72" r="46" fill="none" stroke="#F04D51" stroke-width="25" stroke-dasharray="115.6 289" transform="rotate(-90 150 72)"/><circle cx="150" cy="72" r="46" fill="none" stroke="#0BB0D2" stroke-width="25" stroke-dasharray="101.2 289" stroke-dashoffset="-115.6" transform="rotate(-90 150 72)"/>',
+    scatter:axis+'<g fill="#0BB0D2"><circle cx="55" cy="99" r="6"/><circle cx="115" cy="70" r="6"/><circle cx="175" cy="85" r="6"/><circle cx="245" cy="35" r="6"/></g>',
+    table:'<rect x="48" y="15" width="204" height="110" fill="#fff" stroke="#505257"/><rect x="48" y="15" width="204" height="27" fill="#d8dadd"/><path d="M48 42H252 M48 70H252 M48 98H252 M145 15V125" stroke="#505257" fill="none"/><g font-family="Arial" font-size="12" fill="#111"><text x="60" y="61">A</text><text x="160" y="61">40</text><text x="60" y="89">B</text><text x="160" y="89">60</text><text x="60" y="117">C</text><text x="160" y="117">80</text></g>',
+    flow:'<g fill="#fff" stroke="#505257"><rect x="8" y="48" width="77" height="42"/><rect x="111" y="48" width="77" height="42"/><rect x="214" y="48" width="77" height="42"/></g><path d="M85 69H108 M102 63L108 69L102 75 M188 69H211 M205 63L211 69L205 75" stroke="#F04D51" stroke-width="3"/><g font-family="Arial" font-size="11" fill="#111" text-anchor="middle"><text x="46" y="73">Inicio</text><text x="149" y="73">Revisión</text><text x="252" y="73">Cierre</text></g>'
   };
   return '<svg viewBox="0 0 300 140" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+body[id]+'</svg>';
 }

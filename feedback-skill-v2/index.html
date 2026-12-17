@@ -8,8 +8,8 @@
 <meta name="description" content="Espacio de trabajo Feedback para preparar encargos, consultar recursos y revisar entregas.">
 <title>Feedback Design · Espacio de trabajo</title>
 <link rel="icon" type="image/svg+xml" href="assets/flecha-feedback.svg">
-<link rel="stylesheet" href="styles.css?v=6">
-<script src="app.js?v=9" defer></script>
+<link rel="stylesheet" href="styles.css?v=7">
+<script src="app.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -55,14 +55,14 @@
      </ol>
     </div>
     <section class="products-section" id="productos" aria-labelledby="task-heading">
-     <div class="section-heading"><div><p class="eyebrow">Biblioteca de encargos</p><h2 id="task-heading">¿Qué necesitas preparar?</h2></div><p>Elige un producto para abrir su ficha y configurar la instrucción.</p></div>
+     <div class="section-heading"><div><p class="eyebrow">Biblioteca de encargos</p><h2 id="task-heading">¿Qué necesitas <span class="text-cyan">preparar?</span></h2></div><p>Elige un producto para abrir su ficha y configurar la instrucción.</p></div>
      <div class="task-grid" id="task-grid"></div>
      <p id="search-empty" class="empty-state" role="status" hidden>No encontramos productos con ese término. Prueba otra búsqueda.</p>
      <noscript><p>Activa JavaScript para usar el constructor. Puedes consultar la <a href="guia-skill-v2.2.txt">guía de instrucciones</a> o descargar el <a href="downloads/feedback-design-skill-v2.2.0.zip">paquete de la skill</a>.</p></noscript>
     </section>
    </section>
  <section class="app-view" id="crear" aria-labelledby="create-title">
-  <div class="section-heading"><div><p class="eyebrow">02 / Constructor</p><h2 id="create-title">Crear un encargo</h2></div><p>Completa los datos que conoces. Copia la instrucción y adjunta tu material en el asistente.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">02 / Constructor</p><h2 id="create-title">Crear un <span class="text-coral">encargo</span></h2></div><p>Completa los datos que conoces. Copia la instrucción y adjunta tu material en el asistente.</p></div>
   <div class="workspace">
    <form id="builder" class="panel" novalidate>
     <h3>Tu solicitud</h3>
@@ -109,7 +109,7 @@
  </section>
  <section class="app-view" id="graficos" aria-labelledby="chart-title">
   <div class="shell">
-   <div class="section-heading"><div><p class="eyebrow">03 / Datos</p><h2 id="chart-title">Elegir un gráfico</h2></div><p>Parte de la pregunta que quieres responder. Los ejemplos usan datos ficticios.</p></div>
+   <div class="section-heading"><div><p class="eyebrow">03 / Datos</p><h2 id="chart-title">Elegir un <span class="text-cyan">gráfico</span></h2></div><p>Parte de la pregunta que quieres responder. Los ejemplos usan datos ficticios.</p></div>
    <div class="chart-layout">
     <div class="chart-choices" id="chart-choices" aria-label="Preguntas sobre datos"></div>
     <div class="panel chart-panel">
@@ -123,7 +123,7 @@
   </div>
  </section>
  <section class="app-view" id="instalar" aria-labelledby="install-title">
-  <div class="section-heading"><div><p class="eyebrow">04 / Plataformas</p><h2 id="install-title">Instalar y usar</h2></div><p>Elige tu plataforma para descargar el paquete y consultar su instalación. Las versiones disponibles tienen distinto alcance.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">04 / Plataformas</p><h2 id="install-title">Instalar y <span class="text-coral">usar</span></h2></div><p>Elige tu plataforma para descargar el paquete y consultar su instalación. Las versiones disponibles tienen distinto alcance.</p></div>
   <div class="install-layout">
    <div><label for="platform">Plataforma</label><select id="platform"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="manual">Sin instalación</option></select></div>
    <div class="panel" id="install-content" aria-live="polite"></div>
@@ -131,13 +131,13 @@
  </section>
  <section class="app-view" id="recursos" aria-labelledby="resources-title">
   <div class="shell">
-   <div class="section-heading"><div><p class="eyebrow">05 / Biblioteca</p><h2 id="resources-title">Plantillas y recursos</h2></div><p>Descarga archivos existentes y adáptalos a tu encargo. Los ejemplos contienen material demostrativo.</p></div>
+   <div class="section-heading"><div><p class="eyebrow">05 / Biblioteca</p><h2 id="resources-title">Plantillas y <span class="text-cyan">recursos</span></h2></div><p>Descarga archivos existentes y adáptalos a tu encargo. Los ejemplos contienen material demostrativo.</p></div>
    <div class="filter-row"><label for="filter">Filtrar por formato</label><select id="filter"><option value="all">Todos</option><option value="kit">Kits</option><option value="ppt">Presentaciones</option><option value="word">Word</option><option value="svg">Vectores</option><option value="guide">Guías</option></select></div>
    <div class="resource-grid" id="resource-grid"></div>
   </div>
  </section>
  <section class="app-view" id="identidad" aria-labelledby="identity-title">
-  <div class="section-heading"><div><p class="eyebrow">06 / Sistema visual</p><h2 id="identity-title">Identidad Feedback</h2></div><p>Consulta las reglas según el soporte. Las fuentes corporativas requieren licencia.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">06 / Sistema visual</p><h2 id="identity-title">Identidad <span class="text-coral">Feedback</span></h2></div><p>Consulta las reglas según el soporte. Las fuentes corporativas requieren licencia.</p></div>
   <div class="identity-grid">
    <div class="panel"><h3>Color y tipografía</h3>
     <div class="swatches" aria-label="Paleta Feedback"><div style="--sw:#F04D51">Coral<br>#F04D51</div><div style="--sw:#0BB0D2">Cian<br>#0BB0D2</div><div style="--sw:#111111">Negro<br>#111111</div><div style="--sw:#ffffff">Blanco<br>#FFFFFF</div></div>
@@ -155,7 +155,7 @@
  </section>
  <section class="app-view" id="revision" aria-labelledby="review-title">
   <div class="shell">
-   <div class="section-heading"><div><p class="eyebrow">07 / Control de calidad</p><h2 id="review-title">Revisar la entrega</h2></div><p>Marca cada punto después de comprobarlo en el archivo final.</p></div>
+   <div class="section-heading"><div><p class="eyebrow">07 / Control de calidad</p><h2 id="review-title">Revisar la <span class="text-cyan">entrega</span></h2></div><p>Marca cada punto después de comprobarlo en el archivo final.</p></div>
    <div class="panel review-panel">
     <label for="review-type">Tipo de entrega</label><select id="review-type"></select>
     <div id="checklist" class="checklist"></div>
