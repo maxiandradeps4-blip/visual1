@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Guía de trabajo Feedback para preparar presentaciones, documentos, gráficos y piezas visuales con instrucciones guiadas.">
+<title>Feedback Design · Guía de trabajo V2</title>
+<link rel="icon" type="image/svg+xml" href="assets/flecha-feedback.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header">
+ <div class="shell header-inner">
+  <a class="brand" href="#inicio" aria-label="Feedback Design, inicio">
+   <img src="assets/logo-feedback.svg" alt="" width="100" height="56">
+   <span>Design<span class="brand-version">V2</span></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menú <span aria-hidden="true">⌄</span></button>
+  <nav id="nav" aria-label="Navegación principal">
+   <a href="#crear">Crear encargo</a><a href="#instalar">Instalar</a><a href="#recursos">Recursos</a><a href="#revision">Revisar</a>
+  </nav>
+ </div>
+</header>
+<main id="contenido">
+ <section class="hero shell" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="dot"></span> Guía de trabajo <span class="divider"></span> V2</p>
+   <h1 id="hero-title">Diseña con<br><em>Feedback.</em></h1>
+   <p class="lead">Prepara presentaciones, documentos y gráficos con la identidad Feedback. Elige una tarea y crea una instrucción lista para usar en tu asistente.</p>
+   <div class="actions"><a class="btn primary" href="#crear">Crear un encargo <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#instalar">Instalar la herramienta</a></div>
+   <p class="micro">Funciona con instrucciones y recursos editables. La creación del archivo depende de las herramientas de tu asistente.</p>
+  </div>
+  <figure class="hero-figure">
+   <div class="art-stage" aria-label="Ejemplo esquemático de portada de presentación Feedback" role="img">
+    <div class="sheet-back"></div>
+    <div class="slide-cover">
+     <img class="cover-logo" src="assets/logo-negativo.svg" alt="">
+     <div class="cover-text">Estrategia de<br>comunicación</div>
+     <img class="cover-arrow" src="assets/flecha-feedback.svg" alt="">
+     <span class="cover-meta">Presentación</span>
+    </div>
+   </div>
+   <figcaption><span>01 / Ejemplo de portada</span><span>Formato 16:9</span></figcaption>
+  </figure>
+ </section>
+ <section class="task-strip" aria-labelledby="task-heading">
+  <div class="shell">
+   <div class="section-heading"><div><p class="eyebrow">01 / Empezar</p><h2 id="task-heading">¿Qué necesitas preparar?</h2></div><p>Selecciona una tarea para abrir el constructor con las opciones adecuadas.</p></div>
+   <div class="task-grid" id="task-grid"></div>
+   <noscript><p>Activa JavaScript para usar el constructor. También puedes leer la <a href="guia-skill-v2.1.md">guía de instrucciones</a> o descargar el <a href="downloads/feedback-design-skill-v2.1.0.zip">paquete ChatGPT</a>.</p></noscript>
+  </div>
+ </section>
+ <section class="shell section" id="crear" aria-labelledby="create-title">
+  <div class="section-heading"><div><p class="eyebrow">02 / Constructor</p><h2 id="create-title">Crear un encargo</h2></div><p>Completa los datos que conoces. Copia la instrucción y adjunta tu material en el asistente.</p></div>
+  <div class="workspace">
+   <form id="builder" class="panel" novalidate>
+    <h3>Tu solicitud</h3>
+    <label for="task">Tipo de pieza</label><select id="task" name="task"></select>
+    <fieldset><legend>¿Qué vas a hacer?</legend><div class="choices">
+     <label><input type="radio" name="mode" value="redesign" checked> Rediseñar un original</label>
+     <label><input type="radio" name="mode" value="new"> Crear desde cero</label>
+    </div></fieldset>
+    <p id="materials" class="hint"></p>
+    <label for="audience">Audiencia <span class="optional">opcional</span></label><input id="audience" maxlength="160" placeholder="Ej. equipo de operaciones">
+    <label for="goal">Objetivo o tema <span class="optional">opcional</span></label><textarea id="goal" rows="3" maxlength="1200" placeholder="Ej. explicar los avances del proyecto"></textarea>
+    <div class="form-row">
+     <div><label for="format">Formato</label><select id="format"></select></div>
+     <div><label for="output">Entrega</label><select id="output"></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="faces"> Evitar rostros protagonistas cuando corresponda</label>
+    <p class="hint" id="fidelity"></p>
+   </form>
+   <div class="panel result-panel">
+    <p class="eyebrow">Instrucción generada</p>
+    <h3>Revisa y copia</h3>
+    <label class="sr-only" for="result">Instrucción editable</label>
+    <textarea id="result" rows="13" spellcheck="true"></textarea>
+    <p class="hint">Puedes editar el texto. Si cambias las opciones, se generará una nueva versión.</p>
+    <div class="actions"><button class="btn primary" type="button" id="copy">Copiar instrucción</button><button class="btn secondary" type="button" id="regenerate">Restablecer texto</button></div>
+    <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+    <p class="hint">Pega el texto en tu asistente y adjunta allí los archivos de origen. Esta web no recibe archivos ni genera documentos.</p>
+    <a class="text-link" href="#revision">Ir a la revisión final <span aria-hidden="true">↓</span></a>
+   </div>
+  </div>
+ </section>
+ <section class="tinted section" id="graficos" aria-labelledby="chart-title">
+  <div class="shell">
+   <div class="section-heading"><div><p class="eyebrow">03 / Datos</p><h2 id="chart-title">Elegir un gráfico</h2></div><p>Parte de la pregunta que quieres responder. Los ejemplos usan datos ficticios.</p></div>
+   <div class="chart-layout">
+    <div class="chart-choices" id="chart-choices" aria-label="Preguntas sobre datos"></div>
+    <div class="panel chart-panel">
+     <div class="chart-visual" id="chart-visual" role="img" aria-label="Ejemplo esquemático"></div>
+     <p class="eyebrow">Ejemplo con datos ficticios</p>
+     <h3 id="chart-name"></h3><p id="chart-help"></p>
+     <p class="hint" id="chart-avoid"></p>
+     <button class="btn secondary" type="button" id="use-chart">Preparar este encargo</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="shell section" id="instalar" aria-labelledby="install-title">
+  <div class="section-heading"><div><p class="eyebrow">04 / Plataformas</p><h2 id="install-title">Instalar y usar</h2></div><p>Elige tu plataforma. Los paquetes disponibles tienen versiones diferentes.</p></div>
+  <div class="install-layout">
+   <div><label for="platform">Plataforma</label><select id="platform"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="manual">Sin instalación</option></select></div>
+   <div class="panel" id="install-content" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="tinted section" id="recursos" aria-labelledby="resources-title">
+  <div class="shell">
+   <div class="section-heading"><div><p class="eyebrow">05 / Biblioteca</p><h2 id="resources-title">Plantillas y recursos</h2></div><p>Descarga archivos existentes y adáptalos a tu encargo. Los ejemplos contienen material demostrativo.</p></div>
+   <div class="filter-row"><label for="filter">Filtrar por formato</label><select id="filter"><option value="all">Todos</option><option value="ppt">Presentaciones</option><option value="word">Word</option><option value="svg">Vectores</option><option value="guide">Guías</option></select></div>
+   <div class="resource-grid" id="resource-grid"></div>
+  </div>
+ </section>
+ <section class="shell section" id="identidad" aria-labelledby="identity-title">
+  <div class="section-heading"><div><p class="eyebrow">06 / Sistema visual</p><h2 id="identity-title">Identidad Feedback</h2></div><p>Consulta las reglas según el soporte. Las fuentes corporativas requieren licencia.</p></div>
+  <div class="identity-grid">
+   <div class="panel"><h3>Color y tipografía</h3>
+    <div class="swatches" aria-label="Paleta Feedback"><div style="--sw:#F04D51">Coral<br>#F04D51</div><div style="--sw:#0BB0D2">Cian<br>#0BB0D2</div><div style="--sw:#111111">Negro<br>#111111</div><div style="--sw:#ffffff">Blanco<br>#FFFFFF</div></div>
+    <p>Baskerville MT Std para títulos y Akzidenz-Grotesk Pro para textos y datos. Esta web usa Georgia y Arial como sustitutos.</p>
+    <p class="hint">Usa tonos oscuros para texto pequeño. Reserva el color de marca para acentos y recursos aprobados.</p>
+   </div>
+   <div class="panel"><h3>Aplicación por soporte</h3>
+    <details><summary>Presentaciones</summary><p>La portada corporativa usa fondo negro, logo autorizado en negativo y una flecha de marca. Las láminas interiores priorizan blanco, jerarquía y espacio.</p></details>
+    <details><summary>Documentos y datos</summary><p>Usa títulos, tablas y párrafos editables. Conserva valores, unidades y fuentes. Selecciona el gráfico según la pregunta.</p></details>
+    <details><summary>Collage y transparencia</summary><p>Usa imágenes autorizadas, recortes limpios y acentos moderados. Comprueba el fondo sobre blanco, gris y negro. Identifica imágenes sintéticas como tales.</p>
+    <div class="preview-tools"><label for="background">Fondo de prueba</label><select id="background"><option value="white">Blanco</option><option value="gray">Gris</option><option value="black">Negro</option></select></div>
+    <div id="transparent-preview"><img src="assets/flecha-feedback.svg" alt="Flecha vectorial sobre fondo de prueba"></div><p class="hint">Vista del vector de marca. Revisa cada collage descargado por separado.</p></details>
+   </div>
+  </div>
+ </section>
+ <section class="tinted section" id="revision" aria-labelledby="review-title">
+  <div class="shell">
+   <div class="section-heading"><div><p class="eyebrow">07 / Control de calidad</p><h2 id="review-title">Revisar la entrega</h2></div><p>Marca cada punto después de comprobarlo en el archivo final.</p></div>
+   <div class="panel review-panel">
+    <label for="review-type">Tipo de entrega</label><select id="review-type"></select>
+    <div id="checklist" class="checklist"></div>
+    <p id="progress" class="progress-text" role="status" aria-live="polite"></p>
+    <div class="actions"><button type="button" id="copy-review" class="btn primary">Copiar revisión</button><button type="button" id="reset-review" class="btn secondary">Reiniciar marcas</button></div>
+    <p id="review-status" class="status" role="status" aria-live="polite"></p>
+    <p class="hint">Las marcas reflejan una revisión manual durante esta visita. No se inspecciona el archivo automáticamente.</p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner">
+ <div><strong>Feedback Design</strong><p>Guía de trabajo V2 · Recursos de marca sujetos a autorización.</p></div>
+ <div class="footer-links"><a href="#identidad">Identidad</a><a href="uso-y-licencias.md">Uso y licencias</a><a href="../feedback-skill/">Versión anterior</a><a href="#inicio">Volver al inicio ↑</a></div>
+</div></footer>
+<dialog id="copy-dialog" aria-labelledby="dialog-title">
+ <h2 id="dialog-title">Copiar manualmente</h2><p>El navegador no permitió copiar. Selecciona el texto y usa la opción Copiar de tu dispositivo.</p>
+ <label class="sr-only" for="manual-copy">Texto para copiar</label><textarea id="manual-copy" rows="9" readonly></textarea>
+ <button type="button" class="btn secondary" id="close-dialog">Cerrar</button>
+</dialog>
+</body>
+</html>
