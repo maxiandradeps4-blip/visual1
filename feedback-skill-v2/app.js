@@ -48,9 +48,9 @@ const chartTypes = [
 const resources = [
   {type:'kit',name:'Kit de productos',file:'downloads/kit-productos-feedback-v2.2.zip',tag:'ZIP · v2.2',desc:'Ocho fichas editables y tres plantillas SVG para preparar encargos.'},
   {type:'guide',name:'Feedback Design Skill',file:'downloads/feedback-design-skill-v2.2.0.zip',tag:'ZIP · v2.2',desc:'Instrucciones y referencias por producto. Consulta la instalación según plataforma.'},
-  {type:'ppt',name:'Plantillas PowerPoint',file:'downloads/Feedback_Plantillas_Collage_v2.1.pptx',tag:'PPTX · v2.1',desc:'12 láminas editables con los collages de estrategia y comunicación del proyecto web. Tipografías Feedback con licencia.'},
-  {type:'ppt',name:'Plantilla de PowerPoint',file:'downloads/Feedback_Plantillas_Collage_v2.1.potx',tag:'POTX · v2.1',desc:'Abre una presentación nueva desde la plantilla Feedback. Requiere las tipografías corporativas para reproducirlas fielmente.'},
-  {type:'ppt',name:'Plantillas compatibles',file:'downloads/Feedback_Plantillas_Collage_v2.1_Compatible.pptx',tag:'PPTX · v2.1',desc:'Las mismas 12 láminas con Georgia y Arial para equipos sin las fuentes corporativas.'},
+  {type:'ppt',name:'Plantillas PowerPoint',file:'downloads/Feedback_Plantillas_Color_v2.2.pptx',tag:'PPTX · v2.2',desc:'12 láminas editables con collages y textos destacados en coral y cian. Tipografías Feedback con licencia.'},
+  {type:'ppt',name:'Plantilla de PowerPoint',file:'downloads/Feedback_Plantillas_Color_v2.2.potx',tag:'POTX · v2.2',desc:'Abre una presentación nueva desde la plantilla Feedback. Requiere las tipografías corporativas para reproducirlas fielmente.'},
+  {type:'ppt',name:'Plantillas compatibles',file:'downloads/Feedback_Plantillas_Color_v2.2_Compatible.pptx',tag:'PPTX · v2.2',desc:'Las mismas 12 láminas con Georgia y Arial para equipos sin las fuentes corporativas.'},
   {type:'ppt',name:'Plantillas anteriores',file:'downloads/feedback-plantillas-editables-v1.2.pptx',tag:'PPTX · v1.2',desc:'Versión anterior de ocho láminas, disponible para trabajos existentes.'},
   {type:'word',name:'Plantilla institucional',file:'downloads/feedback-documento-institucional-2026.docx',tag:'DOCX · 2026',desc:'Documento A4 para completar con tus propios textos.'},
   {type:'word',name:'Informe de ejemplo',file:'downloads/Feedback_Informe_Institucional_Skill_2026.docx',tag:'DOCX · Ejemplo',desc:'Rediseño demostrativo con datos ficticios.'},
