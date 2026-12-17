@@ -94,12 +94,25 @@ async function copy(value, status) {
     showManual(value);
   }
 }
+function taskArtwork(key) {
+  const ink='#111111', coral='#F04D51', cyan='#0BB0D2', paper='#ffffff';
+  const art={
+    presentation:`<rect x="25" y="17" width="138" height="78" fill="${ink}"/><path d="M124 21l35 35-35 35-12-12 23-23-23-23z" fill="${coral}"/><path d="M38 39h38m-38 7h28m-28 28h49" stroke="${paper}" stroke-width="2"/><rect x="72" y="92" width="119" height="9" fill="${cyan}"/>`,
+    word:`<path d="M69 10h80l18 18v78H69z" fill="${paper}" stroke="${ink}" stroke-width="2"/><path d="M149 10v18h18" fill="${coral}" stroke="${ink}" stroke-width="2"/><path d="M82 35h49m-49 12h69m-69 9h69m-69 9h54m-54 12h69m-69 9h40" stroke="${ink}" stroke-width="2"/><rect x="55" y="22" width="6" height="64" fill="${cyan}"/>`,
+    chart:`<path d="M34 96h151M34 96V18" stroke="${ink}" stroke-width="2"/><rect x="51" y="65" width="24" height="31" fill="${ink}"/><rect x="95" y="43" width="24" height="53" fill="${cyan}"/><rect x="139" y="21" width="24" height="75" fill="${coral}"/>`,
+    diagram:`<path d="M60 57h39m23 0h34" stroke="${ink}" stroke-width="2"/><path d="M90 52l8 5-8 5m57-10 8 5-8 5" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="45" cy="57" r="15" fill="${cyan}"/><rect x="99" y="42" width="24" height="30" fill="${ink}"/><path d="M158 42h22l13 15-13 15h-22z" fill="${coral}"/>`,
+    collage:`<circle cx="70" cy="51" r="30" fill="${cyan}"/><rect x="95" y="19" width="69" height="51" fill="${coral}"/><path d="M42 81l39-25 27 12 25-28 49 42z" fill="${ink}"/><path d="M48 87l41-20 38 11 34-21" fill="none" stroke="${paper}" stroke-width="2"/><circle cx="89" cy="67" r="3" fill="${paper}"/>`,
+    divider:`<rect x="27" y="16" width="158" height="80" fill="${ink}"/><path d="M137 20l39 36-37 36-14-14 23-22-25-23z" fill="${coral}"/><path d="M40 43h51m-51 8h38" stroke="${paper}" stroke-width="2"/><path d="M40 79h20" stroke="${cyan}" stroke-width="3"/>`
+  };
+  return '<svg viewBox="0 0 212 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+art[key]+'</svg>';
+}
 function renderTasks() {
   addOptions(task,Object.keys(tasks).map(k=>k));
   [...task.options].forEach(o=>o.textContent=tasks[o.value].name);
   Object.entries(tasks).forEach(([key,t],i)=>{
     const b=element('button','', 'task-card');b.type='button';
-    b.append(element('span',String(i+1).padStart(2,'0')+' / Tarea','number'),element('strong',t.name),element('span',t.desc));
+    const art=element('span','','task-art');art.setAttribute('aria-hidden','true');art.innerHTML=taskArtwork(key);
+    b.append(art,element('span',String(i+1).padStart(2,'0')+' / Tarea','number'),element('strong',t.name),element('span',t.desc));
     b.addEventListener('click',()=>setTask(key,true));$('task-grid').append(b);
   });
   setTask('presentation',false);
@@ -107,12 +120,12 @@ function renderTasks() {
 function svgFor(id) {
   const axis='<path d="M30 12 V120 H290" fill="none" stroke="#52565a" stroke-width="2"/>';
   const body={
-    bars:axis+'<g fill="#66727a"><rect x="55" y="76" width="45" height="44"/><rect x="130" y="54" width="45" height="66"/></g><rect x="205" y="32" width="45" height="88" fill="#a82332"/>',
-    lines:axis+'<polyline points="55,92 145,65 245,37" fill="none" stroke="#00677d" stroke-width="4"/><g fill="#a82332"><circle cx="55" cy="92" r="5"/><circle cx="145" cy="65" r="5"/><circle cx="245" cy="37" r="5"/></g>',
-    donut:'<circle cx="150" cy="72" r="46" fill="none" stroke="#66727a" stroke-width="25"/><circle cx="150" cy="72" r="46" fill="none" stroke="#a82332" stroke-width="25" stroke-dasharray="115.6 289" transform="rotate(-90 150 72)"/><circle cx="150" cy="72" r="46" fill="none" stroke="#00677d" stroke-width="25" stroke-dasharray="101.2 289" stroke-dashoffset="-115.6" transform="rotate(-90 150 72)"/>',
-    scatter:axis+'<g fill="#00677d"><circle cx="55" cy="99" r="6"/><circle cx="115" cy="70" r="6"/><circle cx="175" cy="85" r="6"/><circle cx="245" cy="35" r="6"/></g>',
+    bars:axis+'<g fill="#303438"><rect x="55" y="76" width="45" height="44"/><rect x="130" y="54" width="45" height="66"/></g><rect x="205" y="32" width="45" height="88" fill="#F04D51"/>',
+    lines:axis+'<polyline points="55,92 145,65 245,37" fill="none" stroke="#0BB0D2" stroke-width="4"/><g fill="#F04D51"><circle cx="55" cy="92" r="5"/><circle cx="145" cy="65" r="5"/><circle cx="245" cy="37" r="5"/></g>',
+    donut:'<circle cx="150" cy="72" r="46" fill="none" stroke="#303438" stroke-width="25"/><circle cx="150" cy="72" r="46" fill="none" stroke="#F04D51" stroke-width="25" stroke-dasharray="115.6 289" transform="rotate(-90 150 72)"/><circle cx="150" cy="72" r="46" fill="none" stroke="#0BB0D2" stroke-width="25" stroke-dasharray="101.2 289" stroke-dashoffset="-115.6" transform="rotate(-90 150 72)"/>',
+    scatter:axis+'<g fill="#0BB0D2"><circle cx="55" cy="99" r="6"/><circle cx="115" cy="70" r="6"/><circle cx="175" cy="85" r="6"/><circle cx="245" cy="35" r="6"/></g>',
     table:'<rect x="48" y="15" width="204" height="110" fill="#fff" stroke="#52565a"/><rect x="48" y="15" width="204" height="27" fill="#d8dadd"/><path d="M48 42H252 M48 70H252 M48 98H252 M145 15V125" stroke="#52565a" fill="none"/><g font-family="Arial" font-size="12" fill="#111"><text x="60" y="61">A</text><text x="160" y="61">40</text><text x="60" y="89">B</text><text x="160" y="89">60</text><text x="60" y="117">C</text><text x="160" y="117">80</text></g>',
-    flow:'<g fill="#fff" stroke="#52565a"><rect x="8" y="48" width="77" height="42"/><rect x="111" y="48" width="77" height="42"/><rect x="214" y="48" width="77" height="42"/></g><path d="M85 69H108 M102 63L108 69L102 75 M188 69H211 M205 63L211 69L205 75" stroke="#a82332" stroke-width="3"/><g font-family="Arial" font-size="11" fill="#111" text-anchor="middle"><text x="46" y="73">Inicio</text><text x="149" y="73">Revisión</text><text x="252" y="73">Cierre</text></g>'
+    flow:'<g fill="#fff" stroke="#52565a"><rect x="8" y="48" width="77" height="42"/><rect x="111" y="48" width="77" height="42"/><rect x="214" y="48" width="77" height="42"/></g><path d="M85 69H108 M102 63L108 69L102 75 M188 69H211 M205 63L211 69L205 75" stroke="#F04D51" stroke-width="3"/><g font-family="Arial" font-size="11" fill="#111" text-anchor="middle"><text x="46" y="73">Inicio</text><text x="149" y="73">Revisión</text><text x="252" y="73">Cierre</text></g>'
   };
   return '<svg viewBox="0 0 300 140" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+body[id]+'</svg>';
 }

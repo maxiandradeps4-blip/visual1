@@ -8,8 +8,8 @@
 <meta name="description" content="Guía de trabajo Feedback para preparar presentaciones, documentos, gráficos y piezas visuales con instrucciones guiadas.">
 <title>Feedback Design · Guía de trabajo V2</title>
 <link rel="icon" type="image/svg+xml" href="assets/flecha-feedback.svg">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -28,23 +28,18 @@
 <main id="contenido">
  <section class="hero shell" id="inicio" aria-labelledby="hero-title">
   <div class="hero-copy">
-   <p class="eyebrow"><span class="dot"></span> Guía de trabajo <span class="divider"></span> V2</p>
+   <p class="eyebrow"><span class="dot"></span> Sistema de diseño <span class="divider"></span> V2</p>
    <h1 id="hero-title">Diseña con<br><em>Feedback.</em></h1>
    <p class="lead">Prepara presentaciones, documentos y gráficos con la identidad Feedback. Elige una tarea y crea una instrucción lista para usar en tu asistente.</p>
    <div class="actions"><a class="btn primary" href="#crear">Crear un encargo <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#instalar">Instalar la herramienta</a></div>
    <p class="micro">Funciona con instrucciones y recursos editables. La creación del archivo depende de las herramientas de tu asistente.</p>
   </div>
   <figure class="hero-figure">
-   <div class="art-stage" aria-label="Ejemplo esquemático de portada de presentación Feedback" role="img">
-    <div class="sheet-back"></div>
-    <div class="slide-cover">
-     <img class="cover-logo" src="assets/logo-negativo.svg" alt="">
-     <div class="cover-text">Estrategia de<br>comunicación</div>
-     <img class="cover-arrow" src="assets/flecha-feedback.svg" alt="">
-     <span class="cover-meta">Presentación</span>
-    </div>
+   <div class="art-stage">
+    <span class="stage-index" aria-hidden="true">F / 01</span>
+    <img class="hero-collage" src="assets/estrategia.webp" alt="Collage Feedback en blanco y negro de una mano que mueve una pieza de ajedrez, con planos coral y cian">
    </div>
-   <figcaption><span>01 / Ejemplo de portada</span><span>Formato 16:9</span></figcaption>
+   <figcaption><span>01 / Collage editorial Feedback</span><span class="color-key" aria-label="Coral y cian"><i></i><i></i></span></figcaption>
   </figure>
  </section>
  <section class="task-strip" aria-labelledby="task-heading">
@@ -118,6 +113,10 @@
  </section>
  <section class="shell section" id="identidad" aria-labelledby="identity-title">
   <div class="section-heading"><div><p class="eyebrow">06 / Sistema visual</p><h2 id="identity-title">Identidad Feedback</h2></div><p>Consulta las reglas según el soporte. Las fuentes corporativas requieren licencia.</p></div>
+  <div class="identity-showcase" aria-label="Ejemplo de aplicación de la identidad Feedback">
+   <div class="showcase-copy"><img src="assets/logo-negativo.svg" alt="Feedback" width="138" height="44"><p>Identidad en<br>movimiento.</p><span>Logo autorizado · Fondo negro</span></div>
+   <div class="showcase-shape" aria-hidden="true"><img src="assets/elemento-feedback.svg" alt=""></div>
+  </div>
   <div class="identity-grid">
    <div class="panel"><h3>Color y tipografía</h3>
     <div class="swatches" aria-label="Paleta Feedback"><div style="--sw:#F04D51">Coral<br>#F04D51</div><div style="--sw:#0BB0D2">Cian<br>#0BB0D2</div><div style="--sw:#111111">Negro<br>#111111</div><div style="--sw:#ffffff">Blanco<br>#FFFFFF</div></div>
@@ -148,7 +147,7 @@
  </section>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
- <div><strong>Feedback Design</strong><p>Guía de trabajo V2 · Recursos de marca sujetos a autorización.</p></div>
+ <div class="footer-brand"><img src="assets/logo-negativo.svg" alt="Feedback" width="140" height="44"><p>Guía de trabajo V2 · Recursos de marca sujetos a autorización.</p></div>
  <div class="footer-links"><a href="#identidad">Identidad</a><a href="uso-y-licencias.md">Uso y licencias</a><a href="../feedback-skill/">Versión anterior</a><a href="#inicio">Volver al inicio ↑</a></div>
 </div></footer>
 <dialog id="copy-dialog" aria-labelledby="dialog-title">
