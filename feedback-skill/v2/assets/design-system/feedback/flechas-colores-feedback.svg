@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1358" viewBox="0 0 1200 1358">
+  <title>Flechas superpuestas Feedback</title>
+  <defs>
+    <linearGradient id="coral" gradientUnits="userSpaceOnUse" x1="880" y1="300" x2="1100" y2="850">
+      <stop offset="0" stop-color="#F2604C"/><stop offset=".55" stop-color="#EE6055"/><stop offset="1" stop-color="#996AAF"/>
+    </linearGradient>
+    <linearGradient id="cian" gradientUnits="userSpaceOnUse" x1="650" y1="1000" x2="1180" y2="640">
+      <stop offset="0" stop-color="#00A4CC"/><stop offset=".4" stop-color="#0B9BC5"/><stop offset="1" stop-color="#21558A"/>
+    </linearGradient>
+    <linearGradient id="cruce" gradientUnits="userSpaceOnUse" x1="650" y1="745" x2="1200" y2="340">
+      <stop offset="0" stop-color="#DFBBC1"/><stop offset=".45" stop-color="#B18AA2"/><stop offset="1" stop-color="#993B69"/>
+    </linearGradient>
+    <linearGradient id="azul" gradientUnits="userSpaceOnUse" x1="780" y1="660" x2="1050" y2="1240">
+      <stop offset="0" stop-color="#789BC9" stop-opacity="0"/><stop offset=".45" stop-color="#819FC8" stop-opacity=".25"/><stop offset="1" stop-color="#6398C6" stop-opacity=".96"/>
+    </linearGradient>
+    <path id="interseccion" d="M1200 190 V552 L1112 640 L1200 728 V762 L1110 852 L1200 942 V1299 L646 745 Z"/>
+  </defs>
+  <g id="flechas">
+    <path id="flecha-inferior" fill="url(#cian)" d="M1200 190 V762 L1110 852 L1200 942 V1356 H1045 L539 850 Z"/>
+    <path id="flecha-superior" fill="url(#coral)" d="M1189 0 H1200 V552 L1112 640 L1200 728 V1299 L543 643 Z"/>
+    <use href="#interseccion" fill="url(#cruce)"/>
+    <use href="#interseccion" fill="url(#azul)"/>
+  </g>
+</svg>

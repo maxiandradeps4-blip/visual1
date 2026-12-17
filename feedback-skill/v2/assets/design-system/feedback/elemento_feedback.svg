@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="779" height="1007" viewBox="1019 0 779 1007">
+  <title>Elemento gráfico Feedback</title>
+  <desc>Dos planos diagonales con degradados editables y fondo transparente.</desc>
+  <defs>
+    <linearGradient id="degradado-cian-coral" gradientUnits="userSpaceOnUse" x1="1020" y1="460" x2="1682.5" y2="1122.5">
+      <stop offset="0" stop-color="#0BA6CF"/>
+      <stop offset=".0151" stop-color="#0CA4CE"/>
+      <stop offset=".0906" stop-color="#209CCD"/>
+      <stop offset=".1660" stop-color="#3793CC"/>
+      <stop offset=".2415" stop-color="#4F8ACB"/>
+      <stop offset=".3170" stop-color="#6582CA"/>
+      <stop offset=".3925" stop-color="#7A79C7"/>
+      <stop offset=".4679" stop-color="#9070C6"/>
+      <stop offset=".5434" stop-color="#A668C3"/>
+      <stop offset=".6189" stop-color="#B169B5"/>
+      <stop offset=".6943" stop-color="#BB68A9"/>
+      <stop offset=".7698" stop-color="#C6679C"/>
+      <stop offset=".8453" stop-color="#CF678F"/>
+      <stop offset=".9208" stop-color="#DA6680"/>
+      <stop offset="1" stop-color="#E36876"/>
+    </linearGradient>
+    <linearGradient id="degradado-coral" gradientUnits="userSpaceOnUse" x1="1550" y1="400" x2="1775" y2="625">
+      <stop offset="0" stop-color="#FF6653"/>
+      <stop offset=".2222" stop-color="#F8665A"/>
+      <stop offset=".4444" stop-color="#E8615D"/>
+      <stop offset=".6667" stop-color="#D85F65"/>
+      <stop offset=".8889" stop-color="#CB5D6E"/>
+      <stop offset="1" stop-color="#C65C72"/>
+    </linearGradient>
+  </defs>
+  <path id="plano-multicolor" fill="url(#degradado-cian-coral)" d="M 1019 458 L 1339 138 H 1798 V 1007 H 1568 Z"/>
+  <path id="plano-coral" fill="url(#degradado-coral)" d="M 1195 0 H 1798 V 602 Z"/>
+</svg>
