@@ -178,3 +178,11 @@ dialog p,dialog textarea,dialog button{margin-top:12px}
 .quick-steps span{font-size:15px;line-height:1.45;color:var(--muted)}
 @media(max-width:900px){.quick-guide{grid-template-columns:1fr;gap:16px}}
 @media(max-width:700px){.quick-steps{grid-template-columns:1fr;gap:14px}.quick-guide{padding-block:22px}.quick-steps li{border-left:3px solid var(--coral)}}
+
+
+/* Fichas de producto */
+.product-brief{border-block:1px solid var(--line);margin-top:20px;padding:15px 0;display:grid;gap:8px}
+.product-brief p:not(.eyebrow){font-size:14px;line-height:1.5;color:var(--muted)}
+.product-brief strong{color:var(--ink);margin-right:4px}
+.product-brief details{padding-bottom:0}
+.product-brief .btn{margin-top:12px;min-height:40px;padding:8px 12px}

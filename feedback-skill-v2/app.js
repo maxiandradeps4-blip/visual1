@@ -1,12 +1,42 @@
 'use strict';
 const tasks = {
-  presentation: {name:'Presentación', desc:'Organiza una exposición en láminas editables.', formats:['16:9','4:3'], outputs:['PPTX editable','PDF'], material:'Ten a mano el contenido o la presentación original y el orden de las láminas.', rules:'Usa jerarquías claras y una retícula adecuada al contenido. Para una portada corporativa aprobada, usa fondo negro, logo autorizado en negativo y una flecha de marca. Mantén las láminas interiores legibles.'},
-  word: {name:'Documento', desc:'Prepara un informe o documento institucional.', formats:['A4 vertical','Carta vertical','A4 horizontal'], outputs:['DOCX editable','PDF'], material:'Prepara el texto, las tablas, las fuentes y la estructura del documento.', rules:'Usa estilos de título, párrafos y tablas nativas de Word. Ajusta márgenes y paginación para facilitar la lectura.'},
-  chart: {name:'Gráfico de datos', desc:'Convierte una tabla en una visualización clara.', formats:['Horizontal','Cuadrado','Vertical'], outputs:['SVG editable','PPTX editable','PNG'], material:'Adjunta una tabla con categorías, valores, unidades, períodos y fuente. Indica qué pregunta quieres responder.', rules:'Elige el gráfico según la pregunta. Conserva cada valor, unidad y fuente. Etiqueta directamente cuando sea posible y evita efectos que distorsionen las proporciones.'},
-  diagram: {name:'Diagrama', desc:'Explica etapas, actores y relaciones.', formats:['Horizontal','Vertical','Cuadrado'], outputs:['PPTX editable','SVG editable','PNG'], material:'Prepara las etapas, los actores y las relaciones o adjunta el proceso original.', rules:'Representa solo las relaciones documentadas. Usa textos y formas editables cuando el formato lo permita. Verifica el sentido de cada conexión.'},
-  collage: {name:'Collage editorial', desc:'Comunica una idea con imágenes y recortes.', formats:['Horizontal','Vertical','Cuadrado'], outputs:['PNG transparente','PNG'], material:'Describe la idea, el destino de la imagen y las referencias autorizadas disponibles.', rules:'Usa recortes fotográficos limpios, principalmente en blanco y negro, con acentos coral y cian cuando aporten sentido. Verifica derechos y procedencia. Identifica las imágenes sintéticas como conceptuales.'},
-  divider: {name:'Portadilla', desc:'Abre una sección con un título claro.', formats:['16:9','4:3'], outputs:['PPTX editable','SVG editable','PNG'], material:'Escribe el título exacto y el contexto de la sección.', rules:'Usa un título legible, espacio suficiente y una flecha de marca cuando corresponda al formato aprobado.'}
+  presentation: {name:'Presentación', desc:'Estructura una exposición con portada, desarrollo y cierre.', formats:['16:9','4:3'], outputs:['PPTX editable','PDF'], material:'Ten a mano el contenido o la presentación original y el orden de las láminas.', rules:'Usa jerarquías claras y una retícula adecuada al contenido. Para una portada corporativa aprobada, usa fondo negro, logo autorizado en negativo y una flecha de marca. Mantén las láminas interiores legibles.'},
+  word: {name:'Documento', desc:'Organiza informes con títulos, párrafos y tablas editables.', formats:['A4 vertical','Carta vertical','A4 horizontal'], outputs:['DOCX editable','PDF'], material:'Prepara el texto, las tablas, las fuentes y la estructura del documento.', rules:'Usa estilos de título, párrafos y tablas nativas de Word. Ajusta márgenes y paginación para facilitar la lectura.'},
+  chart: {name:'Gráfico de datos', desc:'Compara valores, tendencias o proporciones con datos fieles.', formats:['Horizontal','Cuadrado','Vertical'], outputs:['SVG editable','PPTX editable','PNG'], material:'Adjunta una tabla con categorías, valores, unidades, períodos y fuente. Indica qué pregunta quieres responder.', rules:'Elige el gráfico según la pregunta. Conserva cada valor, unidad y fuente. Etiqueta directamente cuando sea posible y evita efectos que distorsionen las proporciones.'},
+  diagram: {name:'Diagrama', desc:'Representa procesos, decisiones y relaciones verificadas.', formats:['Horizontal','Vertical','Cuadrado'], outputs:['PPTX editable','SVG editable','PNG'], material:'Prepara las etapas, los actores y las relaciones o adjunta el proceso original.', rules:'Representa solo las relaciones documentadas. Usa textos y formas editables cuando el formato lo permita. Verifica el sentido de cada conexión.'},
+  collage: {name:'Collage editorial', desc:'Construye una idea visual con recortes y transparencia.', formats:['Horizontal','Vertical','Cuadrado'], outputs:['PNG transparente','PNG'], material:'Describe la idea, el destino de la imagen y las referencias autorizadas disponibles.', rules:'Usa recortes fotográficos limpios, principalmente en blanco y negro, con acentos coral y cian cuando aporten sentido. Verifica derechos y procedencia. Identifica las imágenes sintéticas como conceptuales.'},
+  divider: {name:'Portadilla', desc:'Presenta una sección con título y gráfica de marca.', formats:['16:9','4:3'], outputs:['PPTX editable','SVG editable','PNG'], material:'Escribe el título exacto y el contexto de la sección.', rules:'Usa un título legible, espacio suficiente y una flecha de marca cuando corresponda al formato aprobado.'},
+  web: {name:'Sitio o interfaz', desc:'Diseña pantallas adaptables con navegación y estados claros.', formats:['Web adaptable','Escritorio','Móvil'], outputs:['HTML/CSS/JS editable','Especificación PDF'], material:'Define audiencia, contenido, acciones y dispositivos esperados.', rules:'Usa HTML semántico, foco visible y contraste suficiente. Verifica reflujo móvil, estados vacíos y errores. Entrega código y explica cómo abrirlo si se solicita.'},
+  social: {name:'Pieza para redes', desc:'Adapta una idea a formatos de publicación legibles en móvil.', formats:['Cuadrado 1:1','Vertical 4:5','Vertical 9:16','Horizontal 16:9'], outputs:['PNG','PDF','SVG editable'], material:'Indica canal, texto literal, dimensiones y recursos autorizados.', rules:'Respeta la zona segura del canal y adapta la composición a la proporción elegida. Conserva textos y créditos. Si se solicita SVG, separa texto y formas cuando sea posible.'}
 };
+const profiles = {
+  presentation:{input:'Contenido, orden de láminas y audiencia.', delivery:'PPTX editable o PDF según elección.', check:'Cantidad, orden, legibilidad y edición.', example:'Presentación ficticia de 6 láminas sobre avances de un proyecto.', goal:'Explicar avances de un proyecto en 6 láminas', audience:'Equipo de proyecto', focus:[['Institucional','Prioriza una exposición institucional clara.'],['Ejecutiva','Destaca decisiones y hallazgos ya presentes en la fuente.'],['Técnica','Da espacio a detalles, tablas y fuentes.']]},
+  word:{input:'Texto completo, tablas y fuentes.',delivery:'DOCX con estilos y tablas nativas o PDF.',check:'Paginación, texto literal y tablas completas.',example:'Informe ficticio de avance con tres secciones y una tabla.',goal:'Preparar un informe de avance con tres secciones y una tabla',audience:'Equipo de coordinación',focus:[['Informe','Organiza secciones y referencias.'],['Ficha','Prioriza lectura breve y campos claros.'],['Acta','Conserva acuerdos, responsables y fechas proporcionadas.']]},
+  chart:{input:'Tabla, pregunta, unidades, período y fuente.',delivery:'SVG o PPTX editable, o PNG.',check:'Valores, escala, etiquetas y fuente.',example:'Comparación ficticia de tres categorías con valores 40, 60 y 80.',goal:'Comparar tres categorías con valores ficticios 40, 60 y 80',audience:'Equipo de análisis',focus:[['Comparación','Compara categorías con una escala fiel.'],['Evolución','Usa períodos reales y conserva los intervalos.'],['Distribución','Comprueba que las partes pertenezcan al mismo total.'],['Relación','Conserva pares numéricos y evita inferir causalidad.'],['Valores exactos','Conserva filas, columnas y unidades.']]},
+  diagram:{input:'Etapas, actores y relaciones documentadas.',delivery:'PPTX o SVG editable, o PNG.',check:'Sentido de conexiones y etiquetas.',example:'Proceso ficticio de recepción, revisión y cierre de solicitudes.',goal:'Explicar el proceso de recepción, revisión y cierre',audience:'Equipo de operaciones',focus:[['Proceso','Ordena etapas y decisiones.'],['Jerarquía','Representa niveles y dependencias verificadas.'],['Relaciones','Muestra vínculos documentados y etiqueta su sentido.']]},
+  collage:{input:'Idea, destino, proporción e imágenes autorizadas.',delivery:'PNG con transparencia real si se solicita.',check:'Alfa, recortes, procedencia y concepto.',example:'Collage conceptual ficticio sobre planificación con manos y planos.',goal:'Crear un collage conceptual sobre planificación',audience:'Equipo de comunicación',focus:[['Conceptual','Usa recortes coherentes con una idea central.'],['Territorial','Verifica referentes locales y procedencia.'],['Institucional','Prioriza sobriedad y recursos autorizados.']]},
+  divider:{input:'Título literal, sección y formato.',delivery:'Una lámina o vector según elección.',check:'Título, contraste y zona segura.',example:'Portadilla ficticia para la sección Planificación.',goal:'Preparar una portadilla titulada Planificación',audience:'Equipo de proyecto',focus:[['Interior','Usa fondo blanco y flecha cuando aporte.'],['Corporativa','Usa portada negra, logo autorizado y flecha aprobada.']]},
+  web:{input:'Objetivo, audiencia, contenido y acciones.',delivery:'Código HTML/CSS/JS o especificación PDF.',check:'Teclado, móvil, contraste y estados.',example:'Interfaz ficticia para consultar recursos de un equipo.',goal:'Diseñar una web para consultar recursos del equipo',audience:'Equipo interno',focus:[['Sitio informativo','Organiza contenido y navegación.'],['Panel','Prioriza consultas y estados de datos.'],['Formulario','Define validación y mensajes de error accesibles.']]},
+  social:{input:'Canal, texto literal, tamaño e imágenes autorizadas.',delivery:'PNG, PDF o SVG según elección.',check:'Zona segura, créditos y lectura en móvil.',example:'Pieza ficticia vertical para anunciar una jornada interna.',goal:'Preparar una pieza vertical para anunciar una jornada interna',audience:'Comunidad interna',focus:[['Anuncio','Destaca la información principal proporcionada.'],['Serie','Mantén una jerarquía consistente entre piezas.'],['Información','Organiza datos y fuentes para lectura móvil.']]}
+};
+function renderProfile(key) {
+  const p=profiles[key];
+  $('product-input').textContent=p.input;
+  $('product-delivery').textContent=p.delivery;
+  $('product-check').textContent=p.check;
+  $('product-example').textContent=p.example+' Audiencia de ejemplo: '+p.audience+'.';
+  $('example-status').textContent='';
+  addOptions($('focus'),p.focus.map(x=>x[0]));
+}
+function fillExample() {
+  const p=profiles[task.value];
+  const pristine=!$('goal').value.trim()&&!$('audience').value.trim()&&!$('constraints').value.trim();
+  if(!$('goal').value.trim()) $('goal').value=p.goal;
+  if(!$('audience').value.trim()) $('audience').value=p.audience;
+  if(pristine) document.querySelector('input[name="mode"][value="new"]').checked=true;
+  generate();
+  $('example-status').textContent='Se completaron los campos vacíos. Revisa los datos ficticios antes de copiar.';
+}
 const chartTypes = [
   {id:'bars', question:'Comparar categorías', name:'Barras', help:'Compara magnitudes entre grupos. En barras convencionales, parte de cero y muestra las unidades.', avoid:'Evita cortar el eje o añadir volumen 3D.', values:'A = 40, B = 60, C = 80'},
   {id:'lines', question:'Ver cambios en el tiempo', name:'Líneas', help:'Muestra la evolución de una serie con fechas e intervalos coherentes.', avoid:'Evita inventar puntos o suavizar cambios relevantes.', values:'Períodos 1, 2 y 3 = 40, 60 y 80'},
@@ -16,11 +46,13 @@ const chartTypes = [
   {id:'flow', question:'Explicar un proceso', name:'Diagrama', help:'Ordena etapas y relaciones verificadas. Usa flechas cuando indiquen una conexión real.', avoid:'Evita conectar elementos solo por decoración.', values:'Secuencia ficticia Inicio, Revisión, Cierre'}
 ];
 const resources = [
+  {type:'kit',name:'Kit de productos',file:'downloads/kit-productos-feedback-v2.2.zip',tag:'ZIP · v2.2',desc:'Ocho fichas editables y tres plantillas SVG para preparar encargos.'},
+  {type:'guide',name:'Feedback Design Skill',file:'downloads/feedback-design-skill-v2.2.0.zip',tag:'ZIP · v2.2',desc:'Instrucciones y referencias por producto. Consulta la instalación según plataforma.'},
   {type:'ppt',name:'Plantillas de presentación',file:'downloads/feedback-plantillas-editables-v1.2.pptx',tag:'PPTX · v1.2',desc:'Ocho láminas editables para adaptar. Revisa el contenido antes de usarlo.'},
   {type:'word',name:'Plantilla institucional',file:'downloads/feedback-documento-institucional-2026.docx',tag:'DOCX · 2026',desc:'Documento A4 para completar con tus propios textos.'},
   {type:'word',name:'Informe de ejemplo',file:'downloads/Feedback_Informe_Institucional_Skill_2026.docx',tag:'DOCX · Ejemplo',desc:'Rediseño demostrativo con datos ficticios.'},
   {type:'svg',name:'Recursos vectoriales',file:'downloads/feedback-recursos-vectoriales-v1.2.zip',tag:'ZIP / SVG · v1.2',desc:'Elementos de marca editables. Comprueba la autorización de uso.'},
-  {type:'guide',name:'Instrucciones principales',file:'guia-skill-v2.1.txt',tag:'Markdown · v2.1',desc:'Guía de la versión 2.1. El ZIP incluye las referencias complementarias.'},
+  {type:'guide',name:'Instrucciones principales',file:'guia-skill-v2.2.txt',tag:'Markdown · v2.2',desc:'Guía con criterios por producto. El ZIP incluye las referencias complementarias.'},
   {type:'guide',name:'Uso y licencias',file:'uso-y-licencias.md',tag:'Markdown',desc:'Condiciones de marca, tipografías y recursos.'}
 ];
 const commonChecks = ['Comparé textos, cifras, fechas y fuentes con el original cuando corresponde.','Revisé legibilidad, contraste, márgenes y ausencia de traslapes.','Verifiqué permisos de imágenes, marcas y tipografías.','Abrí el archivo final y comprobé su formato.'];
@@ -30,6 +62,8 @@ const specificChecks = {
   chart:['Las categorías, unidades, valores y fuentes coinciden con la tabla original.','La escala representa correctamente los datos y el tipo responde a la pregunta.'],
   diagram:['Cada conexión y su sentido coinciden con el proceso original.','Las etiquetas y formas solicitadas se pueden editar.'],
   collage:['El fondo tiene transparencia real si fue solicitada.','Comprobé recortes y procedencia sobre fondos claros y oscuros.','Las imágenes sintéticas están identificadas cuando corresponde.'],
+  web:['Probé navegación, foco de teclado y acciones principales.','Revisé reflujo móvil y estados vacíos o de error.'],
+  social:['Verifiqué dimensiones, zona segura y créditos.','Revisé legibilidad a tamaño de publicación.'],
   divider:['El título coincide literalmente con el solicitado.','La composición se lee a tamaño de presentación.']
 };
 const $ = id => document.getElementById(id);
@@ -51,6 +85,7 @@ function setTask(key, move) {
   chartHint='';
   addOptions(format,tasks[key].formats); addOptions(output,tasks[key].outputs);
   $('materials').textContent=tasks[key].material;
+  renderProfile(key);
   generate();
   if(move) { location.hash='crear'; task.focus({preventScroll:true}); }
 }
@@ -67,6 +102,10 @@ function generate() {
     'Objetivo: '+sentence(goal||'[completar objetivo]'),
     'Audiencia: '+sentence(audience||'[completar audiencia]'),
     data.rules,
+    'Enfoque: '+$('focus').value+'. '+(profiles[key].focus.find(x=>x[0]===$('focus').value)||['',''])[1],
+    'Entrega esperada: '+profiles[key].delivery,
+    $('constraints').value.trim() ? 'Datos y restricciones proporcionados: '+$('constraints').value.trim() : '',
+    'Control específico: '+profiles[key].check,
     chartHint ? 'Tipo sugerido según la pregunta: '+chartHint+'. Confirma que corresponda a los datos reales.' : '',
     'Usa Baskerville MT Std y Akzidenz-Grotesk Pro si están disponibles con licencia. Informa las sustituciones. Usa los recursos de marca autorizados.',
     $('faces').checked ? 'Evita rostros protagonistas cuando corresponda.' : '',
@@ -131,6 +170,8 @@ function renderCharts() {
   $('use-chart').addEventListener('click',()=>{
     setTask(chartTypes[selectedChart].id==='flow'?'diagram':'chart',false);
     chartHint=chartTypes[selectedChart].name;
+    const chosen={bars:'Comparación',lines:'Evolución',donut:'Distribución',scatter:'Relación',table:'Valores exactos'}[chartTypes[selectedChart].id];
+    if(chosen) $('focus').value=chosen;
     if(!$('goal').value.trim() || $('goal').value===suggestedGoal) {
       suggestedGoal='Preparar una visualización para '+chartTypes[selectedChart].question.toLowerCase()+'.';
       $('goal').value=suggestedGoal;
@@ -139,9 +180,9 @@ function renderCharts() {
   });
 }
 const installs={
-  chatgpt:{title:'ChatGPT · paquete v2.1.0',steps:['Comprueba que tu cuenta tenga Skills habilitado. En la barra lateral abre Plugins y luego Skills.','En Añadir, elige subir desde tu equipo y selecciona el ZIP. Revisa el resultado de la instalación.','Prueba con un archivo pequeño y una instrucción de rediseño.'],file:'downloads/feedback-design-skill-v2.1.0.zip',official:'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'},
-  claude:{title:'Claude · paquete disponible v1.2.0',steps:['Comprueba que la ejecución de código y las skills estén habilitadas en tu cuenta.','Abre tus skills y usa Añadir para subir el ZIP según las opciones disponibles.','Revisa que la skill figure instalada y prueba con un archivo pequeño. Esta versión tiene un alcance anterior al paquete 2.1.0.'],file:'downloads/feedback-design-skill-claude-v1.2.0.zip',official:'https://support.claude.com/en/articles/12512198-how-to-create-custom-skills'},
-  manual:{title:'Usar instrucciones manualmente',steps:['Descarga el paquete y revisa sus instrucciones y referencias.','En un asistente compatible, adjunta las instrucciones que admita y pega el texto del constructor.','Adjunta el material de origen y revisa la salida. Este método no instala una skill.'],file:'guia-skill-v2.1.txt'}
+  chatgpt:{title:'ChatGPT · paquete v2.2.0',steps:['Comprueba que tu cuenta tenga Skills habilitado. En la barra lateral abre Plugins y luego Skills.','En Añadir, elige subir desde tu equipo y selecciona el ZIP. Revisa el resultado de la instalación.','Prueba con un archivo pequeño y una instrucción de rediseño.'],file:'downloads/feedback-design-skill-v2.2.0.zip',official:'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'},
+  claude:{title:'Claude · paquete disponible v1.2.0',steps:['Comprueba que la ejecución de código y las skills estén habilitadas en tu cuenta.','Abre tus skills y usa Añadir para subir el ZIP según las opciones disponibles.','Revisa que la skill figure instalada y prueba con un archivo pequeño. Esta versión tiene un alcance anterior al paquete 2.2.0.'],file:'downloads/feedback-design-skill-claude-v1.2.0.zip',official:'https://support.claude.com/en/articles/12512198-how-to-create-custom-skills'},
+  manual:{title:'Usar instrucciones manualmente',steps:['Descarga el paquete y revisa sus instrucciones y referencias.','En un asistente compatible, adjunta las instrucciones que admita y pega el texto del constructor.','Adjunta el material de origen y revisa la salida. Este método no instala una skill.'],file:'guia-skill-v2.2.txt'}
 };
 function downloadLink(file,label) {
   const a=element('a',label,'btn primary');a.href=file;a.setAttribute('download','');return a;
@@ -183,6 +224,9 @@ function updateProgress(){
 }
 function init() {
   renderTasks();renderCharts();
+  $('fill-example').addEventListener('click',fillExample);
+  $('focus').addEventListener('change',()=>{chartHint='';generate();});
+  document.querySelector('a[href="#revision"]').addEventListener('click',()=>{$('review-type').value=task.value;renderReview();});
   task.addEventListener('change',()=>setTask(task.value,false));
   $('builder').addEventListener('submit',e=>e.preventDefault());
   $('builder').addEventListener('input',e=>{if(e.target!==task)generate();});
@@ -213,3 +257,4 @@ function init() {
   document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close();});
 }
 init();
+

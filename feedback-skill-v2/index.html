@@ -8,8 +8,8 @@
 <meta name="description" content="Guía de trabajo Feedback para preparar presentaciones, documentos, gráficos y piezas visuales con instrucciones guiadas.">
 <title>Feedback Design · Guía de trabajo V2</title>
 <link rel="icon" type="image/svg+xml" href="assets/flecha-feedback.svg">
-<link rel="stylesheet" href="styles.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -51,16 +51,16 @@
  <section class="shell quick-guide" id="como-usar" aria-labelledby="quick-title">
   <div class="quick-intro"><p class="eyebrow">Guía rápida</p><h2 id="quick-title">Cómo se usa</h2></div>
   <ol class="quick-steps">
-   <li><strong>Elige una pieza</strong><span>Selecciona presentación, documento, gráfico, diagrama, collage o portadilla.</span></li>
+   <li><strong>Elige una pieza</strong><span>Selecciona presentación, documento, gráfico, diagrama, collage, portadilla, interfaz o pieza para redes.</span></li>
    <li><strong>Prepara la instrucción</strong><span>Indica si partes de un original, el formato y el objetivo. Copia el texto generado.</span></li>
    <li><strong>Crea y revisa</strong><span>Pega la instrucción en tu asistente, adjunta los archivos y usa la lista de revisión.</span></li>
   </ol>
  </section>
  <section class="task-strip" aria-labelledby="task-heading">
   <div class="shell">
-   <div class="section-heading"><div><p class="eyebrow">01 / Empezar</p><h2 id="task-heading">¿Qué necesitas preparar?</h2></div><p>Selecciona una tarea para abrir el constructor con las opciones adecuadas.</p></div>
+   <div class="section-heading"><div><p class="eyebrow">01 / Empezar</p><h2 id="task-heading">¿Qué necesitas preparar?</h2></div><p>Cada producto incluye una guía de entrada, entrega y revisión. Elige uno para preparar tu encargo.</p></div>
    <div class="task-grid" id="task-grid"></div>
-   <noscript><p>Activa JavaScript para usar el constructor. También puedes leer la <a href="guia-skill-v2.1.txt">guía de instrucciones</a> o descargar el <a href="downloads/feedback-design-skill-v2.1.0.zip">paquete ChatGPT</a>.</p></noscript>
+   <noscript><p>Activa JavaScript para usar el constructor. También puedes leer la <a href="guia-skill-v2.2.txt">guía de instrucciones</a> o descargar el <a href="downloads/feedback-design-skill-v2.2.0.zip">paquete ChatGPT</a>.</p></noscript>
   </div>
  </section>
  <section class="shell section" id="crear" aria-labelledby="create-title">
@@ -69,6 +69,16 @@
    <form id="builder" class="panel" novalidate>
     <h3>Tu solicitud</h3>
     <label for="task">Tipo de pieza</label><select id="task" name="task"></select>
+    <div class="product-brief">
+     <p class="eyebrow">Ficha del producto</p>
+     <p><strong>Prepara</strong> <span id="product-input"></span></p>
+     <p><strong>Entrega esperada</strong> <span id="product-delivery"></span></p>
+     <p><strong>Comprueba</strong> <span id="product-check"></span></p>
+     <details><summary>Ver ejemplo ficticio</summary><p id="product-example"></p>
+      <button class="btn secondary" type="button" id="fill-example">Completar campos vacíos</button>
+      <p class="hint" id="example-status" role="status"></p>
+     </details>
+    </div>
     <fieldset><legend>¿Qué vas a hacer?</legend><div class="choices">
      <label><input type="radio" name="mode" value="redesign" checked> Rediseñar un original</label>
      <label><input type="radio" name="mode" value="new"> Crear desde cero</label>
@@ -76,10 +86,13 @@
     <p id="materials" class="hint"></p>
     <label for="audience">Audiencia <span class="optional">opcional</span></label><input id="audience" maxlength="160" placeholder="Ej. equipo de operaciones">
     <label for="goal">Objetivo o tema <span class="optional">opcional</span></label><textarea id="goal" rows="3" maxlength="1200" placeholder="Ej. explicar los avances del proyecto"></textarea>
+    <label for="focus">Enfoque del producto</label><select id="focus"></select>
     <div class="form-row">
      <div><label for="format">Formato</label><select id="format"></select></div>
      <div><label for="output">Entrega</label><select id="output"></select></div>
     </div>
+    <label for="constraints">Datos y restricciones <span class="optional">opcional</span></label>
+    <textarea id="constraints" rows="3" maxlength="3000" placeholder="Ej. 6 láminas, cifras exactas, fuente y fecha de corte"></textarea>
     <label class="check"><input type="checkbox" id="faces"> Evitar rostros protagonistas cuando corresponda</label>
     <p class="hint" id="fidelity"></p>
    </form>
@@ -112,7 +125,7 @@
   </div>
  </section>
  <section class="shell section" id="instalar" aria-labelledby="install-title">
-  <div class="section-heading"><div><p class="eyebrow">04 / Plataformas</p><h2 id="install-title">Instalar y usar</h2></div><p>Elige tu plataforma. Los paquetes disponibles tienen versiones diferentes.</p></div>
+  <div class="section-heading"><div><p class="eyebrow">04 / Plataformas</p><h2 id="install-title">Instalar y usar</h2></div><p>Elige tu plataforma para descargar el paquete y consultar su instalación. Las versiones disponibles tienen distinto alcance.</p></div>
   <div class="install-layout">
    <div><label for="platform">Plataforma</label><select id="platform"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="manual">Sin instalación</option></select></div>
    <div class="panel" id="install-content" aria-live="polite"></div>
@@ -121,7 +134,7 @@
  <section class="tinted section" id="recursos" aria-labelledby="resources-title">
   <div class="shell">
    <div class="section-heading"><div><p class="eyebrow">05 / Biblioteca</p><h2 id="resources-title">Plantillas y recursos</h2></div><p>Descarga archivos existentes y adáptalos a tu encargo. Los ejemplos contienen material demostrativo.</p></div>
-   <div class="filter-row"><label for="filter">Filtrar por formato</label><select id="filter"><option value="all">Todos</option><option value="ppt">Presentaciones</option><option value="word">Word</option><option value="svg">Vectores</option><option value="guide">Guías</option></select></div>
+   <div class="filter-row"><label for="filter">Filtrar por formato</label><select id="filter"><option value="all">Todos</option><option value="kit">Kits</option><option value="ppt">Presentaciones</option><option value="word">Word</option><option value="svg">Vectores</option><option value="guide">Guías</option></select></div>
    <div class="resource-grid" id="resource-grid"></div>
   </div>
  </section>
@@ -167,3 +180,4 @@
 </dialog>
 </body>
 </html>
+
