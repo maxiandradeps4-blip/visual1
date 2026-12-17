@@ -318,7 +318,7 @@ function filterProducts() {
   $('search-empty').hidden=count>0;
 }
 function syncMenu() {
-  const mobile=window.matchMedia('(max-width:950px)').matches;
+  const mobile=window.matchMedia('(max-width:1150px)').matches;
   const sidebar=$('sidebar'), open=mobile&&sidebar.classList.contains('is-open');
   sidebar.inert=mobile&&!open;
   document.querySelector('.menu-toggle').setAttribute('aria-expanded',String(open));
@@ -345,7 +345,7 @@ function setupWorkspace() {
     closeMenu(false);
     if(a.getAttribute('href')==='#inicio') {$('product-search').value='';filterProducts();}
   }));
-  window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:950px)').matches)closeMenu(false);else syncMenu();});
+  window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:1150px)').matches)closeMenu(false);else syncMenu();});
   document.addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k') {e.preventDefault();$('product-search').focus();}
     if(e.key==='Escape'&&sidebar.classList.contains('is-open')) closeMenu(true);

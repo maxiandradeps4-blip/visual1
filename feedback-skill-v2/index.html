@@ -8,8 +8,8 @@
 <meta name="description" content="Espacio de trabajo Feedback para preparar encargos, consultar recursos y revisar entregas.">
 <title>Feedback Design · Espacio de trabajo</title>
 <link rel="icon" type="image/svg+xml" href="assets/flecha-feedback.svg">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="app.js?v=10" defer></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="app.js?v=11" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -28,7 +28,7 @@
  <button class="menu-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
  <div class="app-main">
   <header class="topbar">
-   <div class="top-context"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menú"><span class="ui-icon" data-icon="menu" aria-hidden="true"></span></button><span class="context-root">Espacio de trabajo</span><span class="context-sep" aria-hidden="true">/</span><strong id="route-name">Inicio</strong></div>
+   <div class="top-context"><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menú"><span class="ui-icon" data-icon="menu" aria-hidden="true"></span></button><a class="mobile-brand" href="#inicio" aria-label="Feedback Design, inicio"><img src="assets/logo-feedback.svg" alt="Feedback"></a><span class="context-root">Espacio de trabajo</span><span class="context-sep" aria-hidden="true">/</span><strong id="route-name">Inicio</strong></div>
    <div class="search-wrap"><span class="ui-icon" data-icon="search" aria-hidden="true"></span><label class="sr-only" for="product-search">Buscar productos</label><input id="product-search" type="search" aria-controls="task-grid" placeholder="Buscar productos" autocomplete="off"><kbd aria-hidden="true">⌘ K</kbd></div>
   </header>
   <main id="contenido" class="app-content" tabindex="-1">
@@ -41,9 +41,9 @@
       <p class="lead">Prepara encargos de diseño, consulta plantillas y revisa entregas con la identidad Feedback.</p>
       <div class="actions"><a class="btn primary" href="#crear">Crear un encargo <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#como-usar">Cómo se usa</a></div>
      </div>
-     <figure class="hero-preview" aria-label="Ejemplo de portada corporativa Feedback">
-      <div class="preview-inner"><img class="preview-logo" src="assets/logo-negativo.svg" alt=""><span class="preview-title">Estrategia de<br>comunicación</span><img class="preview-arrow" src="assets/flecha-feedback.svg" alt=""></div>
-      <figcaption>Portada corporativa <span>16:9</span></figcaption>
+     <figure class="hero-art">
+      <img src="assets/estrategia.webp" width="1672" height="941" alt="Collage editorial de estrategia con una mano sobre un tablero de ajedrez y acentos coral y cian">
+      <figcaption><span>01 / Collage editorial Feedback</span><span>Estrategia</span></figcaption>
      </figure>
     </div>
     <div class="quick-guide" id="como-usar" aria-labelledby="quick-title">
@@ -150,6 +150,10 @@
     <details><summary>Collage y transparencia</summary><p>Usa imágenes autorizadas, recortes limpios y acentos moderados. Comprueba el fondo sobre blanco, gris y negro. Identifica imágenes sintéticas como tales.</p>
     <div class="preview-tools"><label for="background">Fondo de prueba</label><select id="background"><option value="white">Blanco</option><option value="gray">Gris</option><option value="black">Negro</option></select></div>
     <div id="transparent-preview"><img src="assets/flecha-feedback.svg" alt="Flecha vectorial sobre fondo de prueba"></div><p class="hint">Vista del vector de marca. Revisa cada collage descargado por separado.</p></details>
+    <figure class="identity-cover">
+     <div class="preview-inner"><img class="preview-logo" src="assets/logo-negativo.svg" alt=""><span class="preview-title">Estrategia de<br>comunicación</span><img class="preview-arrow" src="assets/flecha-feedback.svg" alt=""></div>
+     <figcaption>Portada corporativa · 16:9</figcaption>
+    </figure>
    </div>
   </div>
  </section>
@@ -167,6 +171,7 @@
   </div>
  </section>
   </main>
+  <footer class="site-footer"><span>Sistema Feedback · Guía de trabajo V2.2</span><a href="../feedback-skill/">Versión anterior <span aria-hidden="true">↗</span></a></footer>
  </div>
 </div>
 <dialog id="copy-dialog" aria-labelledby="dialog-title">
