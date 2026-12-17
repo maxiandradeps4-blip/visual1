@@ -36,6 +36,7 @@ const $ = id => document.getElementById(id);
 const task = $('task'), format = $('format'), output = $('output');
 let selectedChart = 0;
 let chartHint = '';
+let suggestedGoal = '';
 let lastGenerated = '';
 let reviewMarks = {};
 function addOptions(el, values) {
@@ -53,6 +54,7 @@ function setTask(key, move) {
   generate();
   if(move) { location.hash='crear'; task.focus({preventScroll:true}); }
 }
+function sentence(value) { return /[.!?…]$/.test(value) ? value : value+'.'; }
 function generate() {
   const key=task.value, data=tasks[key];
   if(!data) return;
@@ -62,8 +64,8 @@ function generate() {
     'Aplica Feedback Design Skill al siguiente encargo.',
     'Pieza: '+data.name+'. Formato: '+format.value+'. Entrega: '+output.value+'.',
     mode==='redesign' ? 'Rediseña el material que adjunto. Conserva literalmente textos, cifras, fechas, fuentes, orden y cantidad de páginas o láminas. Pide autorización si es necesario cambiar el contenido.' : 'Crea una pieza nueva con el contenido que proporcione. Si falta información, indícala y usa marcadores explícitos en la maqueta.',
-    'Objetivo: '+(goal||'[completar objetivo]')+'.',
-    'Audiencia: '+(audience||'[completar audiencia]')+'.',
+    'Objetivo: '+sentence(goal||'[completar objetivo]'),
+    'Audiencia: '+sentence(audience||'[completar audiencia]'),
     data.rules,
     chartHint ? 'Tipo sugerido según la pregunta: '+chartHint+'. Confirma que corresponda a los datos reales.' : '',
     'Usa Baskerville MT Std y Akzidenz-Grotesk Pro si están disponibles con licencia. Informa las sustituciones. Usa los recursos de marca autorizados.',
@@ -129,7 +131,10 @@ function renderCharts() {
   $('use-chart').addEventListener('click',()=>{
     setTask(chartTypes[selectedChart].id==='flow'?'diagram':'chart',false);
     chartHint=chartTypes[selectedChart].name;
-    $('goal').value='Preparar una visualización para '+chartTypes[selectedChart].question.toLowerCase()+'.';
+    if(!$('goal').value.trim() || $('goal').value===suggestedGoal) {
+      suggestedGoal='Preparar una visualización para '+chartTypes[selectedChart].question.toLowerCase()+'.';
+      $('goal').value=suggestedGoal;
+    }
     generate();location.hash='crear';task.focus({preventScroll:true});
   });
 }
