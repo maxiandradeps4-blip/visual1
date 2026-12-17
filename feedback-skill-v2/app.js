@@ -20,7 +20,7 @@ const resources = [
   {type:'word',name:'Plantilla institucional',file:'downloads/feedback-documento-institucional-2026.docx',tag:'DOCX · 2026',desc:'Documento A4 para completar con tus propios textos.'},
   {type:'word',name:'Informe de ejemplo',file:'downloads/Feedback_Informe_Institucional_Skill_2026.docx',tag:'DOCX · Ejemplo',desc:'Rediseño demostrativo con datos ficticios.'},
   {type:'svg',name:'Recursos vectoriales',file:'downloads/feedback-recursos-vectoriales-v1.2.zip',tag:'ZIP / SVG · v1.2',desc:'Elementos de marca editables. Comprueba la autorización de uso.'},
-  {type:'guide',name:'Instrucciones principales',file:'guia-skill-v2.1.md',tag:'Markdown · v2.1',desc:'Guía de la versión 2.1. El ZIP incluye las referencias complementarias.'},
+  {type:'guide',name:'Instrucciones principales',file:'guia-skill-v2.1.txt',tag:'Markdown · v2.1',desc:'Guía de la versión 2.1. El ZIP incluye las referencias complementarias.'},
   {type:'guide',name:'Uso y licencias',file:'uso-y-licencias.md',tag:'Markdown',desc:'Condiciones de marca, tipografías y recursos.'}
 ];
 const commonChecks = ['Comparé textos, cifras, fechas y fuentes con el original cuando corresponde.','Revisé legibilidad, contraste, márgenes y ausencia de traslapes.','Verifiqué permisos de imágenes, marcas y tipografías.','Abrí el archivo final y comprobé su formato.'];
@@ -136,7 +136,7 @@ function renderCharts() {
 const installs={
   chatgpt:{title:'ChatGPT · paquete v2.1.0',steps:['Comprueba que tu cuenta tenga Skills habilitado. En la barra lateral abre Plugins y luego Skills.','En Añadir, elige subir desde tu equipo y selecciona el ZIP. Revisa el resultado de la instalación.','Prueba con un archivo pequeño y una instrucción de rediseño.'],file:'downloads/feedback-design-skill-v2.1.0.zip',official:'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'},
   claude:{title:'Claude · paquete disponible v1.2.0',steps:['Comprueba que la ejecución de código y las skills estén habilitadas en tu cuenta.','Abre tus skills y usa Añadir para subir el ZIP según las opciones disponibles.','Revisa que la skill figure instalada y prueba con un archivo pequeño. Esta versión tiene un alcance anterior al paquete 2.1.0.'],file:'downloads/feedback-design-skill-claude-v1.2.0.zip',official:'https://support.claude.com/en/articles/12512198-how-to-create-custom-skills'},
-  manual:{title:'Usar instrucciones manualmente',steps:['Descarga el paquete y revisa sus instrucciones y referencias.','En un asistente compatible, adjunta las instrucciones que admita y pega el texto del constructor.','Adjunta el material de origen y revisa la salida. Este método no instala una skill.'],file:'guia-skill-v2.1.md'}
+  manual:{title:'Usar instrucciones manualmente',steps:['Descarga el paquete y revisa sus instrucciones y referencias.','En un asistente compatible, adjunta las instrucciones que admita y pega el texto del constructor.','Adjunta el material de origen y revisa la salida. Este método no instala una skill.'],file:'guia-skill-v2.1.txt'}
 };
 function downloadLink(file,label) {
   const a=element('a',label,'btn primary');a.href=file;a.setAttribute('download','');return a;

@@ -26,4 +26,4 @@ Los archivos de descarga y elementos de marca se copiaron de recursos existentes
 
 Actualizar los datos de tareas, plataformas y recursos en app.js junto con los archivos correspondientes. Verificar el contenido y la versión de cada paquete. Probar teclado, contraste y reflujo en móvil y escritorio. Revisar manualmente las descargas y las salidas del asistente.
 
-Las instrucciones principales se encuentran en guia-skill-v2.1.md. El ZIP contiene las referencias complementarias. La ayuda de instalación enlaza a la documentación oficial de cada plataforma.
+Las instrucciones principales se encuentran en guia-skill-v2.1.txt. El ZIP contiene las referencias complementarias. La ayuda de instalación enlaza a la documentación oficial de cada plataforma.
